@@ -1,4 +1,4 @@
-# Apply with:  envsubst '${AGENT_ROLE_ARN}' < k8s/20-agent-rbac.yaml | kubectl apply -f -
+# Apply with:  sh scripts/fill.sh k8s/20-agent-rbac.yaml | kubectl apply -f -
 #
 # ServiceAccount: linked to an IAM role through IRSA, so the agent gets
 # short-lived AWS credentials and no access keys exist anywhere.

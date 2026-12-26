@@ -26,7 +26,6 @@ You need these tools:
 - AWS CLI v2
 - `kubectl`
 - `eksctl`
-- `envsubst`, which fills your account details into the policy and manifest templates
 - GitHub CLI, only if you use the GitHub Actions option in Lab 03
 - Docker, only if you build the image yourself in Lab 03
 
@@ -43,19 +42,19 @@ winget install -e --id GitHub.cli
 **macOS** (with [Homebrew](https://brew.sh)):
 
 ```bash
-brew install awscli kubectl eksctl gettext gh
+brew install awscli kubectl eksctl gh
 ```
 
 **Linux (Ubuntu/Debian):** install the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html), [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/) and [eksctl](https://eksctl.io/installation/) from their official pages, then run:
 
 ```bash
-sudo apt-get install -y gettext-base git
+sudo apt-get install -y git
 ```
 
 ### ✅ Check
 
 ```bash
-aws --version && kubectl version --client && eksctl version && envsubst --version | head -1
+aws --version && kubectl version --client && eksctl version
 ```
 
 Expected output (your version numbers will differ):
@@ -64,10 +63,9 @@ Expected output (your version numbers will differ):
 aws-cli/2.x.x Python/3.x ...
 Client Version: v1.3x.x
 0.2xx.x
-envsubst (GNU gettext-runtime) ...
 ```
 
-If `envsubst` is missing in Git Bash, use WSL. On macOS, run `brew link --force gettext`.
+If a command is not found in Git Bash right after installing, close Git Bash and open it again, so it picks up the new PATH.
 
 ## 0.3 Sign in the AWS CLI
 
@@ -103,6 +101,8 @@ OK
 ```
 
 If you get `AccessDeniedException` or a message about model access, open the **Amazon Bedrock console** in `us-east-1`. Go to **Model catalog → Amazon Nova Pro**, make sure you can use it, and try again.
+
+![What the checks look like (AWS CLI version, who you are signed in as, and Nova Pro answering OK)](images/lab00-checks.png)
 
 ## 0.5 Get the code
 

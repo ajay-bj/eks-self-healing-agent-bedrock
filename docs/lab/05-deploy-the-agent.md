@@ -23,7 +23,7 @@ echo "$AGENT_ROLE_ARN  $AGENT_IMAGE"   # both must be set (Labs 02 and 03)
 - A **RoleBinding** that gives the Role to the ServiceAccount.
 
 ```bash
-envsubst '${AGENT_ROLE_ARN}' < k8s/20-agent-rbac.yaml | kubectl apply -f -
+sh scripts/fill.sh k8s/20-agent-rbac.yaml | kubectl apply -f -
 ```
 
 ```
@@ -55,18 +55,22 @@ kubectl -n self-healing-system get sa self-healing-agent \
 
 This must print your `AGENT_ROLE_ARN`.
 
+![RBAC allows only what the agent needs](images/lab05-rbac.png)
+
 ## 5.2 Deploy the agent
 
 [`k8s/30-agent.yaml`](../../k8s/30-agent.yaml) runs the agent with `MODE=auto`. It runs as non-root, with a read-only filesystem and all Linux capabilities dropped.
 
 ```bash
-envsubst '${AGENT_IMAGE}' < k8s/30-agent.yaml | kubectl apply -f -
+sh scripts/fill.sh k8s/30-agent.yaml | kubectl apply -f -
 kubectl -n self-healing-system rollout status deployment/self-healing-agent
 ```
 
 ```
 deployment "self-healing-agent" successfully rolled out
 ```
+
+![The agent is running](images/lab05-deploy.png)
 
 ## 5.3 ✅ Check: the pod received AWS credentials, not keys
 
@@ -108,6 +112,8 @@ OK
 
 If this works, the whole path works: pod → IRSA → IAM → Bedrock.
 
+![The pod gets a short-lived role session (no access keys) and can call Nova Pro](images/lab05-irsa.png)
+
 ## 5.5 ✅ Check: the agent's logs
 
 ```bash
@@ -133,17 +139,20 @@ kubectl -n demo get deploy demo-web \
   -o jsonpath='{.metadata.annotations.self-healing/known-good-hashes}{"\n"}'
 ```
 
+![The agent starts and records the healthy revision](images/lab05-logs.png)
+
 ## 5.6 ✅ Check: health and metrics endpoints
 
 ```bash
-kubectl -n self-healing-system port-forward deploy/self-healing-agent 8000:8000 &
-sleep 2
-curl -s localhost:8000/healthz
+kubectl -n self-healing-system port-forward deploy/self-healing-agent 8000:8000 >/dev/null &
+until curl -s localhost:8000/healthz; do sleep 1; done; echo   # waits until the tunnel is up
 curl -s localhost:8000/metrics | head
 kill %1
 ```
 
 `/healthz` returns `ok`. `/metrics` returns Prometheus counters, which fill up after the first incident.
+
+![Health and metrics endpoints](images/lab05-health.png)
 
 ## Troubleshooting
 

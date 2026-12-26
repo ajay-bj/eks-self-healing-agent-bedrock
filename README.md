@@ -64,7 +64,7 @@ All of these rules live in [`src/guardrails.py`](src/guardrails.py) and are cove
 | Failure | Typical cause | Actions it may take |
 |---|---|---|
 | `ImagePullBackOff`, `ErrImagePull` | Bad image tag in a release | `ROLLBACK` |
-| `OOMKilled` | Memory limit too low, or a leak | `ROLLBACK`, `INCREASE_MEMORY`, `RESTART_POD` |
+| `OOMKilled` | Memory limit too low for the release, or a leak | `ROLLBACK`, `INCREASE_MEMORY`, `RESTART_POD` |
 | `CrashLoopBackOff` | Bad config or code in a release, or a transient crash | `ROLLBACK`, `RESTART_POD` |
 | `CreateContainerConfigError` | Missing Secret or ConfigMap | `ALERT_ONLY` (with the diagnosis) |
 
@@ -93,8 +93,8 @@ Follow the labs in order. Each one says how long it takes and what it costs, and
 eksctl create cluster -f infra/cluster.yaml                       # Lab 01
 # Lab 02: IAM role (IRSA) · Lab 03: image in ECR
 kubectl apply -f k8s/00-namespaces.yaml -f k8s/10-demo-app.yaml   # Lab 04
-envsubst '${AGENT_ROLE_ARN}' < k8s/20-agent-rbac.yaml | kubectl apply -f -
-envsubst '${AGENT_IMAGE}'    < k8s/30-agent.yaml      | kubectl apply -f -   # Lab 05
+sh scripts/fill.sh k8s/20-agent-rbac.yaml | kubectl apply -f -
+sh scripts/fill.sh k8s/30-agent.yaml      | kubectl apply -f -   # Lab 05
 kubectl -n demo set image deployment/demo-web nginx=nginx:9.9-does-not-exist  # Lab 06
 ```
 
@@ -102,22 +102,21 @@ For the design, the prompt and every guardrail in detail, see [docs/how-it-works
 
 ## Example run
 
-```
-🚨 INCIDENT  demo-web  pod=demo-web-6d4f9-x2k  reason=ImagePullBackOff
-📋 Current revision : 2  nginx: image=nginx:9.9-does-not-exist, memory_limit=128Mi
-📋 Known-good       : [1]
-📋 Allowed actions  : ROLLBACK, ALERT_ONLY
-🧠 Asking amazon.nova-pro-v1:0 ...
-┌─ Decision ─────────────────────────────────────────
-│ Root cause : The image tag nginx:9.9-does-not-exist does not exist in the registry.
-│ Action     : ROLLBACK — roll back to revision 1 (nginx: image=nginx:1.27-alpine, memory_limit=128Mi)
-│ Confidence : high
-└────────────────────────────────────────────────────
-🔧 Applying: roll back to revision 1
-✅ HEALED in 41.3s from detection. Newest revision is fully ready.
-```
+Real output from a full run of the labs on a fresh EKS cluster (Kubernetes 1.37, December 2026). A bad image tag was pushed, Nova Pro answered in about 1 second, and the app was healthy again **6.1 seconds** after the agent detected the failure:
 
-*Illustrative: Nova Pro's wording and the timings vary from run to run.*
+![The agent rolls back a bad image tag](docs/lab/images/demo1-bad-image.png)
+
+Results of the five demos in that run:
+
+| Demo | Failure | Nova Pro chose | Result |
+|---|---|---|---|
+| 1 | Bad image tag (`ErrImagePull`) | `ROLLBACK` | Healed 6.1 s after detection |
+| 2 | Release needs more memory (`OOMKilled`) | `INCREASE_MEMORY` (128Mi → 256Mi, set by the code) | Healed 85.9 s after detection |
+| 3 | Bad nginx directive (`CrashLoopBackOff`) | `ROLLBACK`, citing the error in the logs | Healed 10.8 s after detection |
+| 4 | Missing Secret (`CreateContainerConfigError`) | `ALERT_ONLY` (the only allowed action) | Reported for a human; nothing changed |
+| 5 | Bad image tag in dry-run mode | Suggested `ROLLBACK` | Nothing changed until switched to auto |
+
+Nova Pro's wording and the timings vary from run to run. Demo 2 takes longer because the release itself loads 200 MB on every start.
 
 ## Why Amazon Nova Pro
 
@@ -155,7 +154,8 @@ Endpoints on port 8000: `/healthz` (fails if the watch loop stalls) and `/metric
 │   └── config.py        # environment variables
 ├── tests/               # guardrail tests, no cluster needed
 ├── k8s/                 # namespaces, demo app, RBAC, agent
-├── iam/                 # least-privilege IAM policies (templates for envsubst)
+├── iam/                 # least-privilege IAM policies (templates)
+├── scripts/fill.sh      # fills ${ACCOUNT_ID} etc. into the templates
 ├── infra/cluster.yaml   # eksctl cluster config for a low-cost demo
 ├── docs/lab/            # the step-by-step hands-on lab (00–07)
 ├── docs/                # design notes and a talk outline

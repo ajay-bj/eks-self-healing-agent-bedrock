@@ -36,10 +36,10 @@ The Converse API, which the agent uses, is authorised by `bedrock:InvokeModel`.
 
 ## 2.2 Preview the filled-in trust policy
 
-`envsubst` replaces `${ACCOUNT_ID}`, `${OIDC_PROVIDER}` and `${AWS_REGION}` with your values:
+The repo's small helper [`scripts/fill.sh`](../../scripts/fill.sh) replaces `${ACCOUNT_ID}`, `${OIDC_PROVIDER}` and `${AWS_REGION}` with your values. If one of them is not set, it stops with an error instead of leaving a blank:
 
 ```bash
-envsubst < iam/agent-trust-policy.json
+sh scripts/fill.sh iam/agent-trust-policy.json
 ```
 
 Check that the output contains your account ID and your OIDC ID, and has no `${...}` left in it.
@@ -48,12 +48,12 @@ Check that the output contains your account ID and your OIDC ID, and has no `${.
 
 ```bash
 aws iam create-role --role-name self-healing-agent \
-  --assume-role-policy-document "$(envsubst < iam/agent-trust-policy.json)" \
+  --assume-role-policy-document "$(sh scripts/fill.sh iam/agent-trust-policy.json)" \
   --query Role.Arn --output text
 
 aws iam put-role-policy --role-name self-healing-agent \
   --policy-name bedrock-nova-pro \
-  --policy-document "$(envsubst < iam/agent-bedrock-policy.json)"
+  --policy-document "$(sh scripts/fill.sh iam/agent-bedrock-policy.json)"
 
 echo "export AGENT_ROLE_ARN=arn:aws:iam::$ACCOUNT_ID:role/self-healing-agent" >> ~/self-healing-lab.env
 source ~/self-healing-lab.env
@@ -76,6 +76,8 @@ aws iam get-role --role-name self-healing-agent \
 ```
 
 This should show your OIDC ID, with `sts.amazonaws.com` and `system:serviceaccount:self-healing-system:self-healing-agent`.
+
+![The role allows only Nova Pro, and only this service account can use it](images/lab02-checks.png)
 
 ## Troubleshooting
 

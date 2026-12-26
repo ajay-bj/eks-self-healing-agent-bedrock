@@ -47,34 +47,50 @@ aws iam create-open-id-connect-provider \
   --client-id-list sts.amazonaws.com
 ```
 
-### A2. Create the CI role
+### A2. Find the exact identity GitHub will send
+
+GitHub's token contains a `sub` claim saying which repo and branch the workflow runs from. Newer repos use **immutable IDs** in it, for example `repo:octo@1234/eks-self-healing-agent-bedrock@5678:ref:refs/heads/master`, so the older `repo:octo/eks-self-healing-agent-bedrock:...` format that many tutorials show **will not match**. Ask GitHub for your repo's exact prefix:
+
+```bash
+gh auth login     # only the first time
+prefix=$(gh api repos/$GITHUB_REPO/actions/oidc/customization/sub --jq '.sub_claim_prefix // empty')
+[ -n "$prefix" ] || prefix="repo:$GITHUB_REPO"
+echo "export GITHUB_OIDC_SUB=$prefix:ref:refs/heads/$GITHUB_BRANCH" >> ~/self-healing-lab.env
+source ~/self-healing-lab.env
+echo $GITHUB_OIDC_SUB
+```
+
+```
+repo:<you>@<user-id>/eks-self-healing-agent-bedrock@<repo-id>:ref:refs/heads/master
+```
+
+### A3. Create the CI role
 
 Open [`iam/github-oidc-trust-policy.json`](../../iam/github-oidc-trust-policy.json). Only the `master` branch of **your** repo may use this role. The permission policy, [`iam/github-ecr-push-policy.json`](../../iam/github-ecr-push-policy.json), can push to one ECR repository only.
 
 ```bash
-envsubst < iam/github-oidc-trust-policy.json | grep sub   # check: repo:<you>/eks-self-healing-agent-bedrock:ref:refs/heads/master
+sh scripts/fill.sh iam/github-oidc-trust-policy.json | grep sub   # must match the GITHUB_OIDC_SUB above
 
 aws iam create-role --role-name github-actions-ecr-push \
-  --assume-role-policy-document "$(envsubst < iam/github-oidc-trust-policy.json)" \
+  --assume-role-policy-document "$(sh scripts/fill.sh iam/github-oidc-trust-policy.json)" \
   --query Role.Arn --output text
 
 aws iam put-role-policy --role-name github-actions-ecr-push \
   --policy-name ecr-push \
-  --policy-document "$(envsubst < iam/github-ecr-push-policy.json)"
+  --policy-document "$(sh scripts/fill.sh iam/github-ecr-push-policy.json)"
 ```
 
-### A3. Tell your repo which role to use
+### A4. Tell your repo which role to use
 
 The role ARN is not a secret, so store it as a repository **variable**:
 
 ```bash
-gh auth login     # only the first time
 gh variable set AWS_ROLE_ARN -R $GITHUB_REPO --body "arn:aws:iam::$ACCOUNT_ID:role/github-actions-ecr-push"
 ```
 
 You can also do this in the browser: **Settings → Secrets and variables → Actions → Variables → New repository variable**.
 
-### A4. Run the pipeline
+### A5. Run the pipeline
 
 ```bash
 gh workflow run ci.yml -R $GITHUB_REPO --ref master
@@ -90,7 +106,9 @@ gh run watch -R $GITHUB_REPO --exit-status \
 ✓ build-and-push   Pushed <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/self-healing-agent:<sha>
 ```
 
-If `build-and-push` is **skipped**, the `AWS_ROLE_ARN` variable is missing (step A3).
+If `build-and-push` is **skipped**, the `AWS_ROLE_ARN` variable is missing (step A4).
+
+![A successful pipeline run](images/lab03-ci.png)
 
 ---
 
@@ -117,11 +135,13 @@ aws ecr describe-images --repository-name self-healing-agent --region $AWS_REGIO
 
 You should see `latest`, plus a commit SHA if you used Option A.
 
+![The image in ECR, tagged with the commit and latest](images/lab03-ecr.png)
+
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| `Not authorized to perform sts:AssumeRoleWithWebIdentity` in Actions | `GITHUB_REPO` or `GITHUB_BRANCH` in the trust policy doesn't match your fork. Fix `~/self-healing-lab.env`, then rerun A2 using `aws iam update-assume-role-policy` in place of `create-role`. |
+| `Not authorized to perform sts:AssumeRoleWithWebIdentity` in Actions | The trust policy's `sub` doesn't match what GitHub sends. Redo step A2, then update the role: `aws iam update-assume-role-policy --role-name github-actions-ecr-push --policy-document "$(sh scripts/fill.sh iam/github-oidc-trust-policy.json)"` and run the pipeline again. |
 | `no basic auth credentials` on `docker push` | Run the `docker login` line again. Its token expires after 12 hours. |
 
 ---

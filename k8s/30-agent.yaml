@@ -1,4 +1,4 @@
-# Apply with:  envsubst '${AGENT_IMAGE}' < k8s/30-agent.yaml | kubectl apply -f -
+# Apply with:  sh scripts/fill.sh k8s/30-agent.yaml | kubectl apply -f -
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -8,6 +8,8 @@ metadata:
     app: self-healing-agent
 spec:
   replicas: 1   # one decision-maker at a time
+  strategy:
+    type: Recreate   # stop the old agent before starting a new one, so two never act at once
   selector:
     matchLabels:
       app: self-healing-agent

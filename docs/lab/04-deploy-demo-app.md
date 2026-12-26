@@ -61,6 +61,8 @@ service/demo-web   ClusterIP   10.100.x.x     80/TCP
 
 The Service is `ClusterIP`, so **nothing is exposed to the internet**. No security group needs opening.
 
+![The demo app is running](images/lab04-deploy.png)
+
 ## 4.3 Open it in your browser
 
 ```bash
@@ -70,6 +72,8 @@ kubectl -n demo port-forward svc/demo-web 8080:80
 Open <http://localhost:8080>. You should see **"Demo web: ● Service healthy"**. Press `Ctrl+C` to stop.
 
 > Port-forward attaches to one pod. When a pod is replaced during the demos, start it again.
+
+![The demo page at http://localhost:8080](images/lab04-browser.png)
 
 ## 4.4 Start the uptime ticker (keep it open)
 

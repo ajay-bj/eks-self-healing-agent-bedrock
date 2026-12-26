@@ -15,6 +15,11 @@ metadata:
 iam:
   withOIDC: true
 
+# Keep a classic managed node group. Newer eksctl releases turn on EKS Auto
+# Mode by default, which would change how nodes and add-ons are created.
+autoModeConfig:
+  enabled: false
+
 vpc:
   nat:
     gateway: Disable

@@ -7,6 +7,8 @@ Run in the cluster:  python -m src.main
 """
 
 import logging
+import signal
+import threading
 import time
 from collections import defaultdict
 
@@ -44,6 +46,14 @@ class Agent:
         # Healthy revisions seen by this process. In dry-run mode this is the only
         # record, because dry-run writes nothing to the Deployment.
         self.seen_good: dict[str, set[str]] = defaultdict(set)
+        # Set when Kubernetes asks the pod to stop (SIGTERM). The loop then exits
+        # at once, so an old agent never keeps acting next to its replacement.
+        self.stopping = threading.Event()
+
+    def stop(self, signum=None, frame=None) -> None:
+        if not self.stopping.is_set():
+            log.info("Stop requested (SIGTERM): finishing up and exiting")
+        self.stopping.set()
 
     # ─── Main loop ───────────────────────────────────────────────────────────
 
@@ -58,17 +68,20 @@ class Agent:
                  f"memory cap {self.s.max_memory_mi}Mi")
         log.info(LINE)
 
-        while True:
+        while not self.stopping.is_set():
             self.metrics.heartbeat()
             try:
                 self.record_healthy_revisions()
                 for pod, status, reason in self.find_failures():
+                    if self.stopping.is_set():
+                        break
                     self.handle(pod, status, reason)
             except ApiException as e:
                 log.error(f"Kubernetes API error: {e.status} {e.reason}")
             except Exception:
                 log.exception("Unexpected error in the watch loop")
-            time.sleep(self.s.check_interval)
+            self.stopping.wait(self.s.check_interval)
+        log.info("Agent stopped")
 
     def record_healthy_revisions(self) -> None:
         """Remember every revision that fully rolled out. Only these are rollback targets."""
@@ -259,7 +272,9 @@ class Agent:
 
 
 def main() -> None:
-    Agent(config.load()).run()
+    agent = Agent(config.load())
+    signal.signal(signal.SIGTERM, agent.stop)
+    agent.run()
 
 
 if __name__ == "__main__":

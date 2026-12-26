@@ -20,6 +20,7 @@ Open [`infra/cluster.yaml`](../../infra/cluster.yaml). It's short:
 | `vpc.nat.gateway: Disable` | No NAT gateway, which saves about $0.045 per hour. The node sits in a public subnet and reaches ECR and Bedrock directly. |
 | One `t3.medium` node | Enough for the demo app and the agent |
 | No version pinned | eksctl uses its current default version. Old versions in extended support cost $0.60 per hour instead of $0.10. |
+| `autoModeConfig.enabled: false` | Keeps a classic managed node group. Newer eksctl releases plan to turn on EKS Auto Mode by default, which would change how nodes and add-ons are created. |
 
 ## 1.2 Create it
 
@@ -34,6 +35,8 @@ This takes about 15–20 minutes. eksctl creates two CloudFormation stacks, one 
 ```
 ✔  EKS cluster "self-healing-demo" in "us-east-1" region is ready
 ```
+
+![The end of eksctl output](images/lab01-create.png)
 
 ## 1.3 Check the node
 
@@ -54,7 +57,9 @@ ip-192-168-xx-xx.ec2.internal    Ready    <none>   3m    v1.3x.x
 kubectl get pods -n kube-system
 ```
 
-You should see `aws-node`, `coredns` and `kube-proxy` pods, all `Running`.
+You should see `aws-node`, `coredns`, `kube-proxy` and `metrics-server` pods, all `Running`.
+
+![The node and the system pods](images/lab01-nodes.png)
 
 ## 1.5 Check the OIDC provider, and save it
 
@@ -80,6 +85,8 @@ This should print one line containing the same ID. If it prints nothing, run:
 ```bash
 eksctl utils associate-iam-oidc-provider --cluster $CLUSTER --region $AWS_REGION --approve
 ```
+
+![The OIDC provider exists in IAM](images/lab01-oidc.png)
 
 ## Troubleshooting
 

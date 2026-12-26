@@ -59,6 +59,7 @@ A model can be wrong, and text in logs can try to steer it ("ignore your instruc
 | At most N actions per hour | `guardrails.ActionBudget` |
 | Kubernetes RBAC limits the agent to one namespace and four verbs | `k8s/20-agent-rbac.yaml` |
 | IAM allows invoking one model only | `iam/agent-bedrock-policy.json` |
+| Only one agent acts at a time: one replica, the `Recreate` strategy, and the loop stops at once on `SIGTERM`, so an old pod never keeps acting next to its replacement | `k8s/30-agent.yaml`, `src/main.py` |
 
 ## Actions
 
