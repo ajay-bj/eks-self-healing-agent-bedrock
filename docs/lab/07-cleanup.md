@@ -40,7 +40,10 @@ Only if you used Option A in Lab 03:
 ```bash
 aws iam delete-role-policy --role-name github-actions-ecr-push --policy-name ecr-push
 aws iam delete-role --role-name github-actions-ecr-push
+gh variable delete AWS_ROLE_ARN -R $GITHUB_REPO
 ```
+
+Deleting the repo variable matters: without it, the pipeline skips the `build-and-push` job. If you leave it, every later push fails, because the role it points to is gone.
 
 The GitHub OIDC provider is free. Keep it for next time, or delete it:
 
@@ -85,7 +88,12 @@ aws iam get-role --role-name self-healing-agent 2>&1 | grep -o NoSuchEntity
 
 aws ecr describe-repositories --repository-names self-healing-agent --region $AWS_REGION 2>&1 | grep -o RepositoryNotFoundException
 # RepositoryNotFoundException
+
+gh variable list -R $GITHUB_REPO
+# (no AWS_ROLE_ARN line)
 ```
+
+![Every check comes back empty](images/lab07-checks.png)
 
 Finally, remove your local variables file:
 

@@ -172,7 +172,7 @@ Open `tests/test_guardrails.py` and show `test_rollback_to_unknown_revision_is_b
 Every decision is also stored in Kubernetes and in the metrics:
 
 ```bash
-kubectl -n demo get events --field-selector involvedObject.name=demo-web \
+kubectl -n demo get events --field-selector involvedObject.name=demo-web --sort-by=.lastTimestamp \
   | grep SelfHealing
 
 kubectl -n self-healing-system port-forward deploy/self-healing-agent 8000:8000 >/dev/null &
