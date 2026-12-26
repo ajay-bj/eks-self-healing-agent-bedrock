@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="940" viewBox="0 0 1480 940" role="img" aria-label="Architecture of the self-healing agent on Amazon EKS with Amazon Bedrock">
+<title>Architecture of the self-healing agent on Amazon EKS with Amazon Bedrock</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1020"/><stop offset="1" stop-color="#0F1B33"/>
+  </linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="#1B2A47" stroke-width="0.6" stroke-opacity="0.55"/>
+  </pattern>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.35"/>
+  </filter>
+  <marker id="arTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2DD4BF"/></marker>
+  <marker id="arOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF9900"/></marker>
+  <marker id="arPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A78BFA"/></marker>
+  <marker id="arMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9AAECB"/></marker>
+  <marker id="arRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F87171"/></marker>
+  
+</defs>
+<rect width="1480" height="940" fill="url(#bg)"/>
+<rect width="1480" height="940" fill="url(#grid)"/>
+<text x="48.0" y="56.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#E8EEF8" text-anchor="start" >Architecture</text>
+<text x="48.0" y="84.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#9AAECB" text-anchor="start" >The agent runs inside the cluster, asks Amazon Nova Pro for a diagnosis, and only acts when the guardrails allow it.</text>
+<rect x="48.0" y="140.0" width="270.0" height="200.0" rx="14" fill="#111C33" stroke="#24375A" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="74" cy="171" r="5" fill="#60A5FA"/><text x="88.0" y="176.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#E8EEF8" text-anchor="start" >GitHub Actions</text><text x="88.0" y="198.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >on push to master</text>
+<text x="84.0" y="228.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="14" font-weight="500" fill="#E8EEF8" text-anchor="start" >1  pytest (22 tests)</text>
+<text x="84.0" y="254.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="14" font-weight="500" fill="#E8EEF8" text-anchor="start" >2  docker build</text>
+<text x="84.0" y="280.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="14" font-weight="500" fill="#E8EEF8" text-anchor="start" >3  push :sha and :latest</text>
+<rect x="84.0" y="300.0" width="175.2" height="26.0" rx="13.0" fill="#60A5FA" stroke="#60A5FA" stroke-width="1" fill-opacity="0.12" stroke-opacity="0.55"/><text x="171.6" y="317.3" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#60A5FA" text-anchor="middle" >OIDC · no stored keys</text>
+<rect x="48.0" y="430.0" width="270.0" height="130.0" rx="14" fill="#111C33" stroke="#24375A" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="74" cy="461" r="5" fill="#FF9900"/><text x="88.0" y="466.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#E8EEF8" text-anchor="start" >Amazon ECR</text><text x="88.0" y="488.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >private image registry</text>
+<text x="84.0" y="520.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="14" font-weight="600" fill="#E8EEF8" text-anchor="start" >self-healing-agent</text>
+<text x="84.0" y="542.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >:&lt;commit-sha&gt;  :latest</text>
+<path d="M183,342 L183,426" stroke="#60A5FA" stroke-width="2.5" fill="none" marker-end="url(#arTeal)"/>
+<text x="196.0" y="390.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#9AAECB" text-anchor="start" >push image</text>
+<rect x="370.0" y="120.0" width="700.0" height="700.0" rx="22" fill="#0C1528" stroke="#FF9900" stroke-width="2" stroke-dasharray="8 6" stroke-opacity="0.8"/>
+<polygon points="400.0,139.0 410.2,143.9 412.7,154.9 405.6,163.7 394.4,163.7 387.3,154.9 389.8,143.9" fill="#FF9900" fill-opacity="0.2" stroke="#FF9900" stroke-width="2" stroke-linejoin="round"/>
+<text x="424.0" y="158.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="#FF9900" text-anchor="start" >Amazon EKS</text>
+<text x="540.0" y="158.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >cluster self-healing-demo · 1 × t3.medium · Kubernetes 1.37</text>
+<rect x="395.0" y="185.0" width="650.0" height="270.0" rx="16" fill="#0D1629" stroke="#24375A" stroke-width="1.5" />
+<text x="415.0" y="212.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="13" font-weight="600" fill="#6B7F9E" text-anchor="start" >namespace: self-healing-system</text>
+<rect x="415.0" y="228.0" width="610.0" height="205.0" rx="14" fill="#111C33" stroke="#2DD4BF" stroke-width="2" filter="url(#shadow)"/>
+<path d="M448,244.75 L463,250.75 L463,262.75 Q463,274.75 448,280.75 Q433,274.75 433,262.75 L433,250.75 Z" fill="#2DD4BF" fill-opacity="0.12" stroke="#2DD4BF" stroke-width="2.0" stroke-linejoin="round" filter="url(#glow)"/><path d="M441.7,262.3 L446.5,267.4 L455.2,257.5" fill="none" stroke="#2DD4BF" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="474.0" y="262.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#E8EEF8" text-anchor="start" >self-healing-agent</text>
+<text x="474.0" y="284.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >Python · ~1k lines · 1 replica (Recreate)</text>
+<rect x="435.0" y="308.0" width="84.0" height="38.0" rx="10" fill="#2DD4BF" stroke="#2DD4BF" stroke-width="1.2" fill-opacity="0.13" stroke-opacity="0.6"/>
+<text x="477.0" y="332.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2DD4BF" text-anchor="middle" >Detect</text>
+<path d="M521,327 L531,327" stroke="#9AAECB" stroke-width="1.5" marker-end="url(#arMuted)"/>
+<rect x="533.0" y="308.0" width="84.0" height="38.0" rx="10" fill="#2DD4BF" stroke="#2DD4BF" stroke-width="1.2" fill-opacity="0.13" stroke-opacity="0.6"/>
+<text x="575.0" y="332.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2DD4BF" text-anchor="middle" >Evidence</text>
+<path d="M619,327 L629,327" stroke="#9AAECB" stroke-width="1.5" marker-end="url(#arMuted)"/>
+<rect x="631.0" y="308.0" width="84.0" height="38.0" rx="10" fill="#A78BFA" stroke="#A78BFA" stroke-width="1.2" fill-opacity="0.13" stroke-opacity="0.6"/>
+<text x="673.0" y="332.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#A78BFA" text-anchor="middle" >Ask Nova</text>
+<path d="M717,327 L727,327" stroke="#9AAECB" stroke-width="1.5" marker-end="url(#arMuted)"/>
+<rect x="729.0" y="308.0" width="84.0" height="38.0" rx="10" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.13" stroke-opacity="0.6"/>
+<text x="771.0" y="332.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#FBBF24" text-anchor="middle" >Guardrails</text>
+<path d="M815,327 L825,327" stroke="#9AAECB" stroke-width="1.5" marker-end="url(#arMuted)"/>
+<rect x="827.0" y="308.0" width="84.0" height="38.0" rx="10" fill="#FF9900" stroke="#FF9900" stroke-width="1.2" fill-opacity="0.13" stroke-opacity="0.6"/>
+<text x="869.0" y="332.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#FF9900" text-anchor="middle" >Act</text>
+<path d="M913,327 L923,327" stroke="#9AAECB" stroke-width="1.5" marker-end="url(#arMuted)"/>
+<rect x="925.0" y="308.0" width="84.0" height="38.0" rx="10" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.13" stroke-opacity="0.6"/>
+<text x="967.0" y="332.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#34D399" text-anchor="middle" >Verify</text>
+<text x="435.0" y="378.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >ServiceAccount → IAM role via IRSA (no keys)   ·   namespaced Role only</text>
+<text x="435.0" y="400.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >non-root · read-only filesystem · all capabilities dropped</text>
+<text x="435.0" y="422.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="13" font-weight="500" fill="#6B7F9E" text-anchor="start" >/healthz  /metrics  :8000</text>
+<path d="M560,435 L560,548" stroke="#2DD4BF" stroke-width="2.5" fill="none" marker-end="url(#arTeal)"/>
+<text x="574.0" y="486.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#2DD4BF" text-anchor="start" >watch pods</text>
+<text x="574.0" y="504.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >read events + logs</text>
+<path d="M800,435 L800,548" stroke="#FF9900" stroke-width="2.5" fill="none" marker-end="url(#arOrange)"/>
+<text x="814.0" y="486.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#FF9900" text-anchor="start" >rollback · restart · +memory</text>
+<text x="814.0" y="504.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >only if the guardrails allow</text>
+<rect x="395.0" y="530.0" width="650.0" height="270.0" rx="16" fill="#0D1629" stroke="#24375A" stroke-width="1.5" />
+<text x="415.0" y="557.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="13" font-weight="600" fill="#6B7F9E" text-anchor="start" >namespace: demo</text>
+<rect x="415.0" y="572.0" width="370.0" height="208.0" rx="14" fill="#111C33" stroke="#24375A" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="435.0" y="604.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#E8EEF8" text-anchor="start" >Deployment demo-web</text>
+<text x="435.0" y="625.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >nginx · label self-healing/enabled=true</text>
+<polygon points="480.0,656.0 506.6,668.8 513.1,697.6 494.8,720.6 465.2,720.6 446.9,697.6 453.4,668.8" fill="#F87171" fill-opacity="0.12" stroke="#F87171" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M468,678 L492,702 M492,678 L468,702" stroke="#F87171" stroke-width="3.5" stroke-linecap="round"/>
+<text x="480.0" y="748.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="600" fill="#F87171" text-anchor="middle" >rev 2: bad image</text>
+<path d="M528,690 L640,690" stroke="#2DD4BF" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arTeal)"/>
+<text x="584.0" y="678.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#2DD4BF" text-anchor="middle" >rollback</text>
+<polygon points="690.0,656.0 716.6,668.8 723.1,697.6 704.8,720.6 675.2,720.6 656.9,697.6 663.4,668.8" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M675,691 L686,702 L706,679" stroke="#34D399" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="690.0" y="748.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="600" fill="#34D399" text-anchor="middle" >rev 1: known-good</text>
+<rect x="805.0" y="572.0" width="220.0" height="96.0" rx="14" fill="#111C33" stroke="#24375A" stroke-width="1.5" />
+<text x="825.0" y="602.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#E8EEF8" text-anchor="start" >Uptime ticker</text>
+<text x="825.0" y="630.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="13" font-weight="600" fill="#F87171" text-anchor="start" >200 200 000 000</text>
+<text x="825.0" y="652.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="13" font-weight="600" fill="#34D399" text-anchor="start" >200 200 200 200</text>
+<rect x="805.0" y="684.0" width="220.0" height="96.0" rx="14" fill="#111C33" stroke="#24375A" stroke-width="1.5" />
+<text x="825.0" y="714.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#E8EEF8" text-anchor="start" >Kubernetes Events</text>
+<text x="825.0" y="738.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >audit trail of every</text>
+<text x="825.0" y="758.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >decision + Prometheus</text>
+<path d="M318,495 C360,495 372,380 413,380" stroke="#FF9900" stroke-width="2.2" fill="none" stroke-dasharray="6 5" marker-end="url(#arOrange)"/>
+<text x="326.0" y="412.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#FF9900" text-anchor="start" >pull</text>
+<rect x="1160.0" y="185.0" width="272.0" height="190.0" rx="16" fill="#111C33" stroke="#A78BFA" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="1186" cy="217" r="5" fill="#A78BFA"/><text x="1200.0" y="222.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#E8EEF8" text-anchor="start" >Amazon Bedrock</text><text x="1200.0" y="244.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >Amazon Nova Pro</text>
+<text x="1200.0" y="278.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#E8EEF8" text-anchor="start" >Converse API · temperature 0</text>
+<text x="1200.0" y="300.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >evidence in, JSON out:</text>
+<text x="1200.0" y="322.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >root cause · action ·</text>
+<text x="1200.0" y="344.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >revision · confidence</text>
+<path d="M1027,300 L1156,282" stroke="#A78BFA" stroke-width="2.5" fill="none" marker-start="url(#arPurple)" marker-end="url(#arPurple)"/>
+<text x="1115.0" y="268.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#A78BFA" text-anchor="middle" >diagnose</text>
+<rect x="1160.0" y="420.0" width="272.0" height="140.0" rx="16" fill="#111C33" stroke="#60A5FA" stroke-width="1.8" />
+<circle cx="1186" cy="451" r="5" fill="#60A5FA"/><text x="1200.0" y="456.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#E8EEF8" text-anchor="start" >AWS STS</text><text x="1200.0" y="478.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >short-lived credentials</text>
+<text x="1200.0" y="508.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="13" font-weight="600" fill="#E8EEF8" text-anchor="start" >AssumeRoleWithWebIdentity</text>
+<text x="1200.0" y="530.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >via the cluster's OIDC provider</text>
+<path d="M1027,410 C1100,410 1110,480 1156,480" stroke="#60A5FA" stroke-width="2.2" fill="none" marker-end="url(#arTeal)"/>
+<text x="1098.0" y="470.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#60A5FA" text-anchor="start" >IRSA</text>
+<rect x="1160.0" y="600.0" width="272.0" height="200.0" rx="16" fill="#111C33" stroke="#24375A" stroke-width="1.5" />
+<circle cx="1186" cy="631" r="5" fill="#34D399"/><text x="1200.0" y="636.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#E8EEF8" text-anchor="start" >Least privilege</text>
+<text x="1200.0" y="672.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >IAM: bedrock:InvokeModel</text>
+<text x="1200.0" y="693.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >on ONE model, nothing else</text>
+<text x="1200.0" y="714.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" ></text>
+<text x="1200.0" y="735.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >Kubernetes: a Role in demo</text>
+<text x="1200.0" y="756.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >(not a ClusterRole), no</text>
+<text x="1200.0" y="777.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >access to Secrets</text>
+<text x="48.0" y="868.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#FBBF24" text-anchor="start" >Guardrails in src/guardrails.py · the model suggests, the code decides</text>
+<rect x="48.0" y="884.0" width="221.6" height="28.0" rx="14.0" fill="#FBBF24" stroke="#FBBF24" stroke-width="1" fill-opacity="0.08" stroke-opacity="0.55"/><text x="158.8" y="902.3" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#FBBF24" text-anchor="middle" >Action allowlist per failure</text>
+<rect x="277.6" y="884.0" width="192.8" height="28.0" rx="14.0" fill="#FBBF24" stroke="#FBBF24" stroke-width="1" fill-opacity="0.08" stroke-opacity="0.55"/><text x="374.0" y="902.3" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#FBBF24" text-anchor="middle" >Known-good rollback only</text>
+<rect x="478.4" y="884.0" width="200.0" height="28.0" rx="14.0" fill="#FBBF24" stroke="#FBBF24" stroke-width="1" fill-opacity="0.08" stroke-opacity="0.55"/><text x="578.4" y="902.3" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#FBBF24" text-anchor="middle" >Logs untrusted + redacted</text>
+<rect x="686.4" y="884.0" width="128.0" height="28.0" rx="14.0" fill="#FBBF24" stroke="#FBBF24" stroke-width="1" fill-opacity="0.08" stroke-opacity="0.55"/><text x="750.4" y="902.3" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#FBBF24" text-anchor="middle" >Confidence gate</text>
+<rect x="822.4" y="884.0" width="156.8" height="28.0" rx="14.0" fill="#FBBF24" stroke="#FBBF24" stroke-width="1" fill-opacity="0.08" stroke-opacity="0.55"/><text x="900.8" y="902.3" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#FBBF24" text-anchor="middle" >Circuit breaker 3/h</text>
+<rect x="987.2" y="884.0" width="135.2" height="28.0" rx="14.0" fill="#FBBF24" stroke="#FBBF24" stroke-width="1" fill-opacity="0.08" stroke-opacity="0.55"/><text x="1054.8" y="902.3" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#FBBF24" text-anchor="middle" >Memory cap 512Mi</text>
+<rect x="1130.4" y="884.0" width="106.4" height="28.0" rx="14.0" fill="#FBBF24" stroke="#FBBF24" stroke-width="1" fill-opacity="0.08" stroke-opacity="0.55"/><text x="1183.6" y="902.3" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#FBBF24" text-anchor="middle" >Opt-in label</text>
+<rect x="1244.8" y="884.0" width="106.4" height="28.0" rx="14.0" fill="#FBBF24" stroke="#FBBF24" stroke-width="1" fill-opacity="0.08" stroke-opacity="0.55"/><text x="1298.0" y="902.3" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#FBBF24" text-anchor="middle" >Dry-run mode</text>
+</svg>

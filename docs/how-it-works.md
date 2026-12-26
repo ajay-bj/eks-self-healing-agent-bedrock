@@ -2,6 +2,8 @@
 
 ## The loop
 
+![The self-healing loop](images/heal-loop.svg)
+
 Every `CHECK_INTERVAL_SECONDS`, the agent ([`src/main.py`](../src/main.py)) does this:
 
 1. **Record healthy revisions.** For each opted-in Deployment whose rollout is complete, it saves the current pod-template hash in the annotation `self-healing/known-good-hashes`. Only these revisions can be rollback targets later. Changing an annotation does not start a rollout, and the record survives agent restarts.

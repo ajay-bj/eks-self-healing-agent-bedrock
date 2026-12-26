@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="Self-Healing Agent for Amazon EKS, powered by Amazon Bedrock Nova Pro">
+<title>Self-Healing Agent for Amazon EKS, powered by Amazon Bedrock Nova Pro</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1020"/><stop offset="1" stop-color="#0F1B33"/>
+  </linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="#1B2A47" stroke-width="0.6" stroke-opacity="0.55"/>
+  </pattern>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.35"/>
+  </filter>
+  <marker id="arTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2DD4BF"/></marker>
+  <marker id="arOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF9900"/></marker>
+  <marker id="arPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A78BFA"/></marker>
+  <marker id="arMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9AAECB"/></marker>
+  <marker id="arRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F87171"/></marker>
+  <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#34D399"/><stop offset="0.62" stop-color="#34D399"/>
+    <stop offset="0.72" stop-color="#F87171"/><stop offset="1" stop-color="#F87171"/></linearGradient>
+</defs>
+<rect width="1280" height="400" fill="url(#bg)"/>
+<rect width="1280" height="400" fill="url(#grid)"/>
+<circle cx="1010" cy="200" r="230" fill="#2DD4BF" fill-opacity="0.05"/>
+<circle cx="1010" cy="200" r="150" fill="#2DD4BF" fill-opacity="0.05"/>
+<text x="64.0" y="84.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#2DD4BF" text-anchor="start" letter-spacing="2.5">OPEN SOURCE · AWS COMMUNITY BUILDER PROJECT</text>
+<text x="64.0" y="150.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="800" fill="#E8EEF8" text-anchor="start" >Self-Healing Agent</text>
+<text x="64.0" y="214.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="800" fill="#FF9900" text-anchor="start" >for Amazon EKS</text>
+<text x="64.0" y="258.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="500" fill="#9AAECB" text-anchor="start" >Amazon Nova Pro diagnoses the failure. Guardrails decide the fix.</text>
+<text x="64.0" y="284.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="500" fill="#9AAECB" text-anchor="start" >Every heal is verified. No access keys anywhere.</text>
+<rect x="64.0" y="316.0" width="102.0" height="28.0" rx="14.0" fill="#FF9900" stroke="#FF9900" stroke-width="1" fill-opacity="0.12" stroke-opacity="0.55"/><text x="115.0" y="334.7" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#FF9900" text-anchor="middle" >Amazon EKS</text>
+<rect x="176.0" y="316.0" width="133.2" height="28.0" rx="14.0" fill="#A78BFA" stroke="#A78BFA" stroke-width="1" fill-opacity="0.12" stroke-opacity="0.55"/><text x="242.6" y="334.7" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#A78BFA" text-anchor="middle" >Amazon Bedrock</text>
+<rect x="319.2" y="316.0" width="86.4" height="28.0" rx="14.0" fill="#A78BFA" stroke="#A78BFA" stroke-width="1" fill-opacity="0.12" stroke-opacity="0.55"/><text x="362.4" y="334.7" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#A78BFA" text-anchor="middle" >Nova Pro</text>
+<rect x="415.6" y="316.0" width="55.2" height="28.0" rx="14.0" fill="#60A5FA" stroke="#60A5FA" stroke-width="1" fill-opacity="0.12" stroke-opacity="0.55"/><text x="443.2" y="334.7" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#60A5FA" text-anchor="middle" >IRSA</text>
+<rect x="480.8" y="316.0" width="172.2" height="28.0" rx="14.0" fill="#60A5FA" stroke="#60A5FA" stroke-width="1" fill-opacity="0.12" stroke-opacity="0.55"/><text x="566.9" y="334.7" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#60A5FA" text-anchor="middle" >GitHub Actions OIDC</text>
+<rect x="663.0" y="316.0" width="70.8" height="28.0" rx="14.0" fill="#34D399" stroke="#34D399" stroke-width="1" fill-opacity="0.12" stroke-opacity="0.55"/><text x="698.4" y="334.7" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#34D399" text-anchor="middle" >Python</text>
+<path d="M700,200 L760,200 L775,170 L790,226 L805,200 L850,200 L862,130 L876,284 L890,154 L902,230 L914,200 L950,200 L916,200" fill="none" stroke="url(#pulse)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+<path d="M1104,200 L1230,200" fill="none" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+<polygon points="1010.0,108.0 1081.9,142.6 1099.7,220.5 1049.9,282.9 970.1,282.9 920.3,220.5 938.1,142.6" fill="#60A5FA" fill-opacity="0.1" stroke="#60A5FA" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1010,136.2 L1062,157.0 L1062,198.6 Q1062,240.2 1010,261.0 Q958,240.2 958,198.6 L958,157.0 Z" fill="#2DD4BF" fill-opacity="0.12" stroke="#2DD4BF" stroke-width="4.3" stroke-linejoin="round" filter="url(#glow)"/><path d="M988.16,197.04 L1004.8,214.72 L1034.96,180.4" fill="none" stroke="#2DD4BF" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="868" cy="130" r="7" fill="#F87171" filter="url(#glow)"/>
+<text x="868.0" y="112.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="13" font-weight="700" fill="#F87171" text-anchor="middle" >ErrImagePull</text>
+<text x="1010.0" y="328.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="16" font-weight="700" fill="#34D399" text-anchor="middle" >HEALED in 6.1 s</text>
+<text x="1010.0" y="350.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="13" font-weight="500" fill="#6B7F9E" text-anchor="middle" >rolled back to a known-good revision</text>
+</svg>

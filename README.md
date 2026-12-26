@@ -1,14 +1,13 @@
 # Self-healing Kubernetes on Amazon EKS with Amazon Bedrock
 
+![Self-Healing Agent for Amazon EKS: Amazon Nova Pro diagnoses the failure, guardrails decide the fix](docs/images/banner.svg)
+
 **An AI agent that finds failing pods on Amazon EKS, asks Amazon Nova Pro for the root cause, and fixes them safely: guardrails decide what it may do, it acts only on workloads you opt in, and no AWS access keys exist anywhere.**
 
 <!-- Record a 20-second GIF (break a pod → agent diagnoses → site recovers) and add it here:
 ![Demo](docs/demo.gif) -->
 
-```
-Pod fails → agent detects it (15 s) → collects events + logs → Amazon Nova Pro suggests a fix
-          → guardrails check the suggestion → agent applies it (or only reports) → verifies the rollout
-```
+![The self-healing loop: detect, collect evidence, ask Amazon Nova Pro, guardrails check, act, verify and record](docs/images/heal-loop.svg)
 
 > **🧪 Build it yourself:** a step-by-step lab takes you from an empty AWS account to a self-healing cluster, and back to zero cost, in about 90 minutes. Every step has a check, so you know it worked before you move on. **[Start the lab →](#hands-on-lab-step-by-step)**
 
@@ -25,22 +24,7 @@ Kubernetes already restarts crashed containers. It cannot tell *why* they crashe
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph EKS["Amazon EKS cluster"]
-        subgraph SYS["namespace: self-healing-system"]
-            A["self-healing-agent<br/>(Python)"]
-        end
-        subgraph DEMO["namespace: demo"]
-            W["demo-web<br/>label self-healing/enabled=true"]
-        end
-        A -- "watch pods, read logs + events<br/>(namespaced Role)" --> W
-        A -- "rollback / restart / raise memory<br/>(only after guardrails)" --> W
-    end
-    A -- "Converse API<br/>IRSA, short-lived credentials" --> B["Amazon Bedrock<br/>Amazon Nova Pro"]
-    GH["GitHub Actions<br/>(OIDC, no keys)"] -- "push image" --> ECR["Amazon ECR"]
-    ECR -- "pull" --> A
-```
+![Architecture: GitHub Actions pushes the image to ECR; the agent in EKS asks Amazon Nova Pro and acts on the demo namespace only when the guardrails allow it](docs/images/architecture.svg)
 
 ## Guardrails: the model suggests, the code decides
 
@@ -157,7 +141,8 @@ Endpoints on port 8000: `/healthz` (fails if the watch loop stalls) and `/metric
 ├── iam/                 # least-privilege IAM policies (templates)
 ├── scripts/fill.sh      # fills ${ACCOUNT_ID} etc. into the templates
 ├── infra/cluster.yaml   # eksctl cluster config for a low-cost demo
-├── docs/lab/            # the step-by-step hands-on lab (00–07)
+├── docs/lab/            # the step-by-step hands-on lab (00–07), with screenshots
+├── docs/images/         # banner and diagrams (SVG, made by generate.py)
 ├── docs/                # design notes and a talk outline
 └── .github/workflows/   # tests → build → push to ECR with GitHub OIDC
 ```
