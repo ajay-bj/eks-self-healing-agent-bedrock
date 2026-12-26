@@ -2,7 +2,7 @@
 
 ![Self-Healing Agent for Amazon EKS: Amazon Nova Pro diagnoses the failure, guardrails decide the fix](docs/images/banner.svg)
 
-**An AI agent that finds failing pods on Amazon EKS, asks Amazon Nova Pro for the root cause, and fixes them safely: guardrails decide what it may do, it acts only on workloads you opt in, and no AWS access keys exist anywhere.**
+**An AI agent that finds failing pods on Amazon EKS, asks the Amazon Nova Pro LLM on Amazon Bedrock for the root cause, and fixes them safely: guardrails decide what it may do, it acts only on workloads you opt in, and no AWS access keys exist anywhere.**
 
 <!-- Record a 20-second GIF (break a pod → agent diagnoses → site recovers) and add it here:
 ![Demo](docs/demo.gif) -->

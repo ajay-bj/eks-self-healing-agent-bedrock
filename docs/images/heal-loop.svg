@@ -23,7 +23,7 @@
 <rect width="1240" height="720" fill="url(#bg)"/>
 <rect width="1240" height="720" fill="url(#grid)"/>
 <text x="48.0" y="56.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#E8EEF8" text-anchor="start" >The self-healing loop</text>
-<text x="48.0" y="84.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#9AAECB" text-anchor="start" >Runs every 15 seconds. Nova Pro only suggests; every fix passes the guardrails and is verified before it counts.</text>
+<text x="48.0" y="84.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#9AAECB" text-anchor="start" >Runs every 15 seconds. The Amazon Nova Pro LLM diagnoses; every fix passes the guardrails and is verified before it counts.</text>
 <ellipse cx="620" cy="380" rx="430" ry="225" fill="none" stroke="#2DD4BF" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round" stroke-opacity="0.8"/>
 <path d="M-9,-8 L9,0 L-9,8 z" fill="#2DD4BF" transform="translate(835.0,185.1) rotate(16.8)"/>
 <path d="M-9,-8 L9,0 L-9,8 z" fill="#2DD4BF" transform="translate(1050.0,380.0) rotate(90.0)"/>
@@ -41,11 +41,12 @@
 <text x="874.4" y="251.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="#2DD4BF" text-anchor="start" >2  Collect evidence</text>
 <text x="874.4" y="277.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#9AAECB" text-anchor="start" >events · logs (secrets redacted)</text>
 <text x="874.4" y="298.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#9AAECB" text-anchor="start" >known-good revisions</text>
-<rect x="852.4" y="442.5" width="280.0" height="100.0" rx="16" fill="#111C33" stroke="#A78BFA" stroke-width="2" filter="url(#shadow)"/>
+<rect x="852.4" y="442.5" width="280.0" height="100.0" rx="16" fill="#1A1636" stroke="#A78BFA" stroke-width="2.5" filter="url(#glow)"/>
+<path d="M1108.3909236273087,458.5 Q1111.1909236273086,465.7 1118.3909236273087,468.5 Q1111.1909236273086,471.3 1108.3909236273087,478.5 Q1105.5909236273087,471.3 1098.3909236273087,468.5 Q1105.5909236273087,465.7 1108.3909236273087,458.5 Z" fill="#A78BFA" filter="url(#glow)"/>
 <rect x="852.4" y="460.5" width="4" height="64" rx="2" fill="#A78BFA"/>
-<text x="874.4" y="476.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="#A78BFA" text-anchor="start" >3  Ask Amazon Nova Pro</text>
-<text x="874.4" y="502.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#9AAECB" text-anchor="start" >root cause + one action</text>
-<text x="874.4" y="523.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#9AAECB" text-anchor="start" >as strict JSON</text>
+<text x="874.4" y="476.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="#A78BFA" text-anchor="start" >3  Ask the Nova Pro LLM</text>
+<text x="874.4" y="502.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#9AAECB" text-anchor="start" >Amazon Bedrock · Converse API</text>
+<text x="874.4" y="523.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#9AAECB" text-anchor="start" >root cause + one action (JSON)</text>
 <rect x="480.0" y="555.0" width="280.0" height="100.0" rx="16" fill="#111C33" stroke="#FBBF24" stroke-width="2" filter="url(#shadow)"/>
 <rect x="480.0" y="573.0" width="4" height="64" rx="2" fill="#FBBF24"/>
 <text x="502.0" y="589.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="#FBBF24" text-anchor="start" >4  Guardrails check</text>
@@ -62,7 +63,7 @@
 <text x="129.6" y="277.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#9AAECB" text-anchor="start" >newest revision fully ready</text>
 <text x="129.6" y="298.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#9AAECB" text-anchor="start" >Kubernetes Event + metrics</text>
 <path d="M620,288.0 L660,304.0 L660,336.0 Q660,368.0 620,384.0 Q580,368.0 580,336.0 L580,304.0 Z" fill="#FBBF24" fill-opacity="0.12" stroke="#FBBF24" stroke-width="3.3" stroke-linejoin="round" filter="url(#glow)"/><path d="M603.2,334.8 L616.0,348.4 L639.2,322.0" fill="none" stroke="#FBBF24" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="620.0" y="414.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#E8EEF8" text-anchor="middle" letter-spacing="1.5">THE MODEL SUGGESTS.</text>
+<text x="620.0" y="414.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#E8EEF8" text-anchor="middle" letter-spacing="1.5">THE LLM SUGGESTS.</text>
 <text x="620.0" y="442.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#FBBF24" text-anchor="middle" letter-spacing="1.5">THE CODE DECIDES.</text>
 <text x="620.0" y="470.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#6B7F9E" text-anchor="middle" >22 unit tests, including a prompt-injection case</text>
 <path d="M760,625 C820,625 825,657 872,657" stroke="#F87171" stroke-width="2.2" fill="none" stroke-dasharray="6 5" marker-end="url(#arRed)"/>

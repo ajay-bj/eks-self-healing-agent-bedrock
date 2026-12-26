@@ -23,7 +23,7 @@
 <rect width="1480" height="940" fill="url(#bg)"/>
 <rect width="1480" height="940" fill="url(#grid)"/>
 <text x="48.0" y="56.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#E8EEF8" text-anchor="start" >Architecture</text>
-<text x="48.0" y="84.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#9AAECB" text-anchor="start" >The agent runs inside the cluster, asks Amazon Nova Pro for a diagnosis, and only acts when the guardrails allow it.</text>
+<text x="48.0" y="84.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#9AAECB" text-anchor="start" >The agent runs inside the cluster, asks the Amazon Nova Pro LLM for a diagnosis, and only acts when the guardrails allow it.</text>
 <rect x="48.0" y="140.0" width="270.0" height="200.0" rx="14" fill="#111C33" stroke="#24375A" stroke-width="1.5" filter="url(#shadow)"/>
 <circle cx="74" cy="171" r="5" fill="#60A5FA"/><text x="88.0" y="176.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#E8EEF8" text-anchor="start" >GitHub Actions</text><text x="88.0" y="198.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >on push to master</text>
 <text x="84.0" y="228.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="14" font-weight="500" fill="#E8EEF8" text-anchor="start" >1  pytest (22 tests)</text>
@@ -53,7 +53,7 @@
 <text x="575.0" y="332.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2DD4BF" text-anchor="middle" >Evidence</text>
 <path d="M619,327 L629,327" stroke="#9AAECB" stroke-width="1.5" marker-end="url(#arMuted)"/>
 <rect x="631.0" y="308.0" width="84.0" height="38.0" rx="10" fill="#A78BFA" stroke="#A78BFA" stroke-width="1.2" fill-opacity="0.13" stroke-opacity="0.6"/>
-<text x="673.0" y="332.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#A78BFA" text-anchor="middle" >Ask Nova</text>
+<text x="673.0" y="332.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#A78BFA" text-anchor="middle" >Nova LLM</text>
 <path d="M717,327 L727,327" stroke="#9AAECB" stroke-width="1.5" marker-end="url(#arMuted)"/>
 <rect x="729.0" y="308.0" width="84.0" height="38.0" rx="10" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.13" stroke-opacity="0.6"/>
 <text x="771.0" y="332.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#FBBF24" text-anchor="middle" >Guardrails</text>
@@ -95,14 +95,16 @@
 <text x="825.0" y="758.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >decision + Prometheus</text>
 <path d="M318,495 C360,495 372,380 413,380" stroke="#FF9900" stroke-width="2.2" fill="none" stroke-dasharray="6 5" marker-end="url(#arOrange)"/>
 <text x="326.0" y="412.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#FF9900" text-anchor="start" >pull</text>
-<rect x="1160.0" y="185.0" width="272.0" height="190.0" rx="16" fill="#111C33" stroke="#A78BFA" stroke-width="2" filter="url(#shadow)"/>
-<circle cx="1186" cy="217" r="5" fill="#A78BFA"/><text x="1200.0" y="222.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#E8EEF8" text-anchor="start" >Amazon Bedrock</text><text x="1200.0" y="244.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >Amazon Nova Pro</text>
+<rect x="1160.0" y="185.0" width="272.0" height="190.0" rx="16" fill="#1A1636" stroke="#A78BFA" stroke-width="2.5" filter="url(#glow)"/>
+<path d="M1186,205 Q1189.08,212.92 1197,216 Q1189.08,219.08 1186,227 Q1182.92,219.08 1175,216 Q1182.92,212.92 1186,205 Z" fill="#A78BFA" filter="url(#glow)"/>
+<text x="1206.0" y="223.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#A78BFA" text-anchor="start" >Amazon Nova Pro</text>
+<text x="1206.0" y="245.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#9AAECB" text-anchor="start" >the LLM · on Amazon Bedrock</text>
 <text x="1200.0" y="278.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#E8EEF8" text-anchor="start" >Converse API · temperature 0</text>
 <text x="1200.0" y="300.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >evidence in, JSON out:</text>
 <text x="1200.0" y="322.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >root cause · action ·</text>
 <text x="1200.0" y="344.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >revision · confidence</text>
 <path d="M1027,300 L1156,282" stroke="#A78BFA" stroke-width="2.5" fill="none" marker-start="url(#arPurple)" marker-end="url(#arPurple)"/>
-<text x="1115.0" y="268.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#A78BFA" text-anchor="middle" >diagnose</text>
+<text x="1115.0" y="250.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="800" fill="#A78BFA" text-anchor="middle" >LLM</text><text x="1115.0" y="268.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#A78BFA" text-anchor="middle" >diagnosis</text>
 <rect x="1160.0" y="420.0" width="272.0" height="140.0" rx="16" fill="#111C33" stroke="#60A5FA" stroke-width="1.8" />
 <circle cx="1186" cy="451" r="5" fill="#60A5FA"/><text x="1200.0" y="456.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#E8EEF8" text-anchor="start" >AWS STS</text><text x="1200.0" y="478.0" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#9AAECB" text-anchor="start" >short-lived credentials</text>
 <text x="1200.0" y="508.0" font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace" font-size="13" font-weight="600" fill="#E8EEF8" text-anchor="start" >AssumeRoleWithWebIdentity</text>
