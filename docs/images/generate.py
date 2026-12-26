@@ -93,225 +93,208 @@ def spark(cx, cy, r, color=PURPLE):
 
 
 # ─── 1. Banner ───────────────────────────────────────────────────────────────
+# Sized so the smallest text is still readable when GitHub shrinks the image
+# to the README width (about 880 px).
 
 def banner():
-    W, H = 1280, 400
+    W, H = 1280, 470
     b = [defs(f'''<linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0" stop-color="{GREEN}"/><stop offset="0.62" stop-color="{GREEN}"/>
     <stop offset="0.72" stop-color="{RED}"/><stop offset="1" stop-color="{RED}"/></linearGradient>'''),
          f'<rect width="{W}" height="{H}" fill="url(#bg)"/>', f'<rect width="{W}" height="{H}" fill="url(#grid)"/>',
-         f'<circle cx="1010" cy="200" r="230" fill="{TEAL}" fill-opacity="0.05"/>',
-         f'<circle cx="1010" cy="200" r="150" fill="{TEAL}" fill-opacity="0.05"/>']
-    # text
-    b.append(spark(73, 79, 9))
-    b.append(t(92, 84, "POWERED BY THE AMAZON NOVA PRO LLM ON AMAZON BEDROCK", 14, PURPLE, 800, extra='letter-spacing="2"'))
-    b.append(t(64, 150, "Self-Healing Agent", 58, TEXT, 800))
-    b.append(t(64, 214, "for Amazon EKS", 58, ORANGE, 800))
-    b.append(t(64, 258, "Amazon Nova Pro diagnoses the failure. Guardrails decide the fix.", 20, MUTED, 500))
-    b.append(t(64, 284, "Every heal is verified. No access keys anywhere.", 20, MUTED, 500))
-    x = 64
-    for label, col in [("Amazon EKS", ORANGE), ("Amazon Nova Pro LLM", PURPLE), ("Amazon Bedrock", PURPLE),
-                       ("IRSA", BLUE), ("GitHub Actions OIDC", BLUE), ("Python", GREEN)]:
-        c, w = chip(x, 316, label, col)
+         f'<circle cx="1030" cy="250" r="230" fill="{TEAL}" fill-opacity="0.05"/>']
+    b.append(spark(62, 62, 12))
+    b.append(t(86, 69, "POWERED BY AMAZON NOVA PRO LLM ON AMAZON BEDROCK", 19, PURPLE, 800, extra='letter-spacing="1.2"'))
+    b.append(t(50, 150, "Self-Healing Agent", 70, TEXT, 800))
+    b.append(t(50, 225, "for Amazon EKS", 70, ORANGE, 800))
+    b.append(t(50, 285, "The LLM suggests.", 34, TEXT, 800))
+    b.append(t(380, 285, "The code decides.", 34, YELLOW, 800))
+    b.append(t(50, 328, "Every fix passes guardrails and is verified. No access keys.", 22, MUTED, 500))
+    x = 50
+    for label, col in [("Amazon EKS", ORANGE), ("Nova Pro LLM", PURPLE), ("Amazon Bedrock", PURPLE), ("Guardrails", YELLOW), ("IRSA + OIDC", BLUE)]:
+        c, w = chip(x, 370, label, col, 19, pad=14, h=40)
         b.append(c)
-        x += w + 10
-    # heartbeat: healthy -> failure -> healed
-    y0 = 200
-    pts = [(700, y0), (760, y0), (775, y0 - 30), (790, y0 + 26), (805, y0), (850, y0),
-           (862, y0 - 70), (876, y0 + 84), (890, y0 - 46), (902, y0 + 30), (914, y0), (950, y0)]
+        x += w + 12
+    # heartbeat: healthy -> failure -> shield -> healed
+    y0 = 270
+    pts = [(780, y0), (812, y0), (824, y0 - 26), (836, y0 + 22), (848, y0), (868, y0),
+           (878, y0 - 64), (890, y0 + 74), (902, y0 - 40), (912, y0 + 24), (920, y0), (936, y0)]
     path = "M" + " L".join(f"{a},{c}" for a, c in pts)
-    b.append(f'<path d="{path} L916,{y0}" fill="none" stroke="url(#pulse)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>')
-    b.append(f'<path d="M1104,{y0} L1230,{y0}" fill="none" stroke="{TEAL}" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>')
-    b.append(heptagon(1010, y0, 92, BLUE, 2.5, 0.10))
-    b.append(shield(1010, y0 - 4, 52, TEAL))
-    b.append(f'<circle cx="868" cy="{y0 - 70}" r="7" fill="{RED}" filter="url(#glow)"/>')
-    b.append(t(868, y0 - 88, "ErrImagePull", 13, RED, 700, "middle", MONO))
-    # Nova Pro callout: the LLM explains the spike
-    b.append(rect(906, 22, 360, 62, PURPLE, PURPLE, 14, 1.6, 'fill-opacity="0.14" stroke-opacity="0.8" filter="url(#glow)"'))
-    b.append(spark(932, 53, 12))
-    b.append(t(954, 48, "Amazon Nova Pro · LLM diagnosis", 15, PURPLE, 800))
-    b.append(t(954, 70, "\"image tag does not exist\" → ROLLBACK", 12, TEXT, 500, family=MONO))
-    b.append(f'<path d="M906,62 C900,66 885,90 872,118" stroke="{PURPLE}" stroke-width="2" fill="none" stroke-dasharray="4 4"/>')
-    b.append(t(1010, y0 + 128, "HEALED in 6.1 s", 16, GREEN, 700, "middle", MONO))
-    b.append(t(1010, y0 + 150, "rolled back to a known-good revision", 13, DIM, 500, "middle", MONO))
-    return svg(W, H, "\n".join(b), "Self-Healing Agent for Amazon EKS, powered by Amazon Bedrock Nova Pro")
+    b.append(f'<path d="{path}" fill="none" stroke="url(#pulse)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>')
+    b.append(f'<path d="M1124,{y0} L1250,{y0}" fill="none" stroke="{TEAL}" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>')
+    b.append(heptagon(1030, y0, 92, BLUE, 3, 0.10))
+    b.append(shield(1030, y0 - 4, 52, TEAL))
+    b.append(f'<circle cx="884" cy="{y0 - 64}" r="8" fill="{RED}" filter="url(#glow)"/>')
+    b.append(t(884, y0 - 84, "ErrImagePull", 18, RED, 700, "middle", MONO))
+    # Nova Pro callout
+    b.append(rect(800, 34, 452, 104, PURPLE, PURPLE, 16, 2, 'fill-opacity="0.15" stroke-opacity="0.85" filter="url(#glow)"'))
+    b.append(spark(830, 70, 14))
+    b.append(t(854, 78, "Nova Pro LLM diagnosis", 23, PURPLE, 800))
+    b.append(t(826, 118, '"image tag does not exist"', 18, TEXT, 600, family=MONO))
+    b.append(t(1232, 118, "→ ROLLBACK", 18, ORANGE, 800, "end", family=MONO))
+    b.append(t(1030, y0 + 132, "HEALED in 6.1 s", 26, GREEN, 800, "middle", MONO))
+    return svg(W, H, "\n".join(b), "Self-Healing Agent for Amazon EKS, powered by the Amazon Nova Pro LLM on Amazon Bedrock. The LLM suggests, the code decides.")
 
 
 # ─── 2. Architecture ─────────────────────────────────────────────────────────
 
-def box_title(x, y, title, sub, color):
-    return (f'<circle cx="{x + 10}" cy="{y - 5}" r="5" fill="{color}"/>'
-            + t(x + 24, y, title, 18, TEXT, 700) + (t(x + 24, y + 22, sub, 13, MUTED, 500) if sub else ""))
+def box_title(x, y, title, sub, color, size=26, sub_size=19):
+    return (f'<circle cx="{x + 10}" cy="{y - 8}" r="7" fill="{color}"/>'
+            + t(x + 28, y, title, size, TEXT, 800) + (t(x + 28, y + 30, sub, sub_size, MUTED, 500) if sub else ""))
 
 
 def architecture():
-    W, H = 1480, 940
+    W, H = 1520, 1140
     b = [defs(), f'<rect width="{W}" height="{H}" fill="url(#bg)"/>', f'<rect width="{W}" height="{H}" fill="url(#grid)"/>']
-    b.append(t(48, 56, "Architecture", 30, TEXT, 800))
-    b.append(t(48, 84, "The agent runs inside the cluster, asks the Amazon Nova Pro LLM for a diagnosis, and only acts when the guardrails allow it.", 15, MUTED, 500))
+    b.append(t(40, 64, "Architecture", 44, TEXT, 800))
+    b.append(t(40, 104, "The Nova Pro LLM diagnoses. Guardrails decide. No access keys anywhere.", 24, MUTED, 500))
 
-    # left column: GitHub Actions + ECR
-    b.append(rect(48, 140, 270, 200, filter_ := PANEL, BORDER, extra='filter="url(#shadow)"'))
-    b.append(box_title(64, 176, "GitHub Actions", "on push to master", BLUE))
-    for i, s in enumerate(["1  pytest (22 tests)", "2  docker build", "3  push :sha and :latest"]):
-        b.append(t(84, 228 + i * 26, s, 14, TEXT, 500, family=MONO))
-    c, _ = chip(84, 300, "OIDC · no stored keys", BLUE, 12, h=26)
+    # left column
+    b.append(rect(40, 160, 310, 220, PANEL, BORDER, 18, 2, 'filter="url(#shadow)"'))
+    b.append(box_title(58, 204, "GitHub Actions", "on every push", BLUE, sub_size=21))
+    b.append(t(70, 278, "tests → build → push", 22, TEXT, 600))
+    c, _ = chip(70, 304, "OIDC, no keys", BLUE, 19, pad=14, h=40)
     b.append(c)
-
-    b.append(rect(48, 430, 270, 130, PANEL, BORDER, extra='filter="url(#shadow)"'))
-    b.append(box_title(64, 466, "Amazon ECR", "private image registry", ORANGE))
-    b.append(t(84, 520, "self-healing-agent", 14, TEXT, 600, family=MONO))
-    b.append(t(84, 542, ":<commit-sha>  :latest", 13, MUTED, 500, family=MONO))
-    b.append(f'<path d="M183,342 L183,426" stroke="{BLUE}" stroke-width="2.5" fill="none" marker-end="url(#arTeal)"/>')
-    b.append(t(196, 390, "push image", 13, MUTED, 600))
+    b.append(f'<path d="M195,382 L195,476" stroke="{BLUE}" stroke-width="3" fill="none" marker-end="url(#arTeal)"/>')
+    b.append(t(212, 436, "push", 20, MUTED, 600))
+    b.append(rect(40, 480, 310, 150, PANEL, BORDER, 18, 2, 'filter="url(#shadow)"'))
+    b.append(box_title(58, 524, "Amazon ECR", "agent image", ORANGE, sub_size=21))
+    b.append(t(70, 600, ":sha  :latest", 20, TEXT, 600, family=MONO))
+    b.append(f'<path d="M350,560 C380,560 380,440 408,440" stroke="{ORANGE}" stroke-width="3" fill="none" stroke-dasharray="7 6" marker-end="url(#arOrange)"/>')
+    b.append(t(356, 602, "pull", 20, ORANGE, 700))
 
     # EKS cluster
-    b.append(rect(370, 120, 700, 700, "#0C1528", ORANGE, 22, 2, 'stroke-dasharray="8 6" stroke-opacity="0.8"'))
-    b.append(heptagon(400, 152, 13, ORANGE, 2, 0.2))
-    b.append(t(424, 158, "Amazon EKS", 18, ORANGE, 800))
-    b.append(t(540, 158, "cluster self-healing-demo · 1 × t3.medium · Kubernetes 1.37", 13, MUTED, 500))
+    b.append(rect(400, 140, 700, 800, "#0C1528", ORANGE, 24, 2.5, 'stroke-dasharray="10 7" stroke-opacity="0.85"'))
+    b.append(heptagon(436, 180, 17, ORANGE, 2.5, 0.2))
+    b.append(t(466, 190, "Amazon EKS", 28, ORANGE, 800))
 
-    # ns self-healing-system
-    b.append(rect(395, 185, 650, 270, PANEL2, BORDER, 16))
-    b.append(t(415, 212, "namespace: self-healing-system", 13, DIM, 600, family=MONO))
-    b.append(rect(415, 228, 610, 205, PANEL, TEAL, 14, 2, 'filter="url(#shadow)"'))
-    b.append(shield(448, 262, 15, TEAL))
-    b.append(t(474, 262, "self-healing-agent", 19, TEXT, 800))
-    b.append(t(474, 284, "Python · ~1k lines · 1 replica (Recreate)", 13, MUTED, 500))
+    # agent namespace
+    b.append(rect(420, 220, 660, 300, PANEL2, BORDER, 18, 1.5))
+    b.append(t(440, 254, "namespace: self-healing-system", 20, DIM, 600, family=MONO))
+    b.append(rect(436, 272, 628, 232, PANEL, TEAL, 16, 2.5, 'filter="url(#shadow)"'))
+    b.append(shield(476, 316, 20, TEAL))
+    b.append(t(510, 324, "self-healing-agent", 28, TEXT, 800))
+    b.append(t(510, 358, "Python · 1 replica · IRSA role", 21, MUTED, 500))
     steps = [("Detect", TEAL), ("Evidence", TEAL), ("Nova LLM", PURPLE), ("Guardrails", YELLOW), ("Act", ORANGE), ("Verify", GREEN)]
-    x = 435
-    cw, gap = 84, 14
-    for i, (s, col) in enumerate(steps):
-        b.append(rect(x, 308, cw, 38, col, col, 10, 1.2, 'fill-opacity="0.13" stroke-opacity="0.6"'))
-        b.append(t(x + cw / 2, 332, s, 13, col, 700, "middle"))
-        if i < len(steps) - 1:
-            b.append(f'<path d="M{x + cw + 2},327 L{x + cw + gap - 2},327" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arMuted)"/>')
+    widths = [tw(s, 18, True) + 14 for s, _ in steps]
+    gap = (596 - sum(widths)) / (len(steps) - 1)
+    x = 452
+    for (s, col), cw in zip(steps, widths):
+        b.append(rect(x, 390, cw, 52, col, col, 12, 1.5, 'fill-opacity="0.15" stroke-opacity="0.7"'))
+        b.append(t(x + cw / 2, 423, s, 18, col, 800, "middle"))
         x += cw + gap
-    b.append(t(435, 378, "ServiceAccount → IAM role via IRSA (no keys)   ·   namespaced Role only", 13, MUTED, 500))
-    b.append(t(435, 400, "non-root · read-only filesystem · all capabilities dropped", 13, MUTED, 500))
-    b.append(t(435, 422, "/healthz  /metrics  :8000", 13, DIM, 500, family=MONO))
+    b.append(t(452, 482, "namespaced Role · non-root · read-only", 21, MUTED, 500))
 
-    # arrows to demo namespace
-    b.append(f'<path d="M560,435 L560,548" stroke="{TEAL}" stroke-width="2.5" fill="none" marker-end="url(#arTeal)"/>')
-    b.append(t(574, 486, "watch pods", 13, TEAL, 600))
-    b.append(t(574, 504, "read events + logs", 13, MUTED, 500))
-    b.append(f'<path d="M800,435 L800,548" stroke="{ORANGE}" stroke-width="2.5" fill="none" marker-end="url(#arOrange)"/>')
-    b.append(t(814, 486, "rollback · restart · +memory", 13, ORANGE, 600))
-    b.append(t(814, 504, "only if the guardrails allow", 13, MUTED, 500))
+    # arrows between namespaces
+    b.append(f'<path d="M560,520 L560,616" stroke="{TEAL}" stroke-width="3" fill="none" marker-end="url(#arTeal)"/>')
+    b.append(t(576, 576, "watch + read logs", 20, TEAL, 700))
+    b.append(f'<path d="M820,520 L820,616" stroke="{ORANGE}" stroke-width="3" fill="none" marker-end="url(#arOrange)"/>')
+    b.append(t(836, 576, "fix, if allowed", 20, ORANGE, 700))
 
-    # ns demo
-    b.append(rect(395, 530, 650, 270, PANEL2, BORDER, 16))
-    b.append(t(415, 557, "namespace: demo", 13, DIM, 600, family=MONO))
-    b.append(rect(415, 572, 370, 208, PANEL, BORDER, 14, 1.5, 'filter="url(#shadow)"'))
-    b.append(t(435, 604, "Deployment demo-web", 17, TEXT, 700))
-    b.append(t(435, 625, "nginx · label self-healing/enabled=true", 13, MUTED, 500, family=MONO))
-    # pods: failing rev -> healthy rev
-    b.append(heptagon(480, 690, 34, RED, 2.2, 0.12))
-    b.append(f'<path d="M468,678 L492,702 M492,678 L468,702" stroke="{RED}" stroke-width="3.5" stroke-linecap="round"/>')
-    b.append(t(480, 748, "rev 2: bad image", 12, RED, 600, "middle", MONO))
-    b.append(f'<path d="M528,690 L640,690" stroke="{TEAL}" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arTeal)"/>')
-    b.append(t(584, 678, "rollback", 12, TEAL, 700, "middle"))
-    b.append(heptagon(690, 690, 34, GREEN, 2.2, 0.12))
-    b.append(f'<path d="M675,691 L686,702 L706,679" stroke="{GREEN}" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
-    b.append(t(690, 748, "rev 1: known-good", 12, GREEN, 600, "middle", MONO))
+    # demo namespace
+    b.append(rect(420, 600, 660, 320, PANEL2, BORDER, 18, 1.5))
+    b.append(t(440, 634, "namespace: demo", 20, DIM, 600, family=MONO))
+    b.append(rect(436, 652, 380, 250, PANEL, BORDER, 16, 2, 'filter="url(#shadow)"'))
+    b.append(t(458, 694, "demo-web (nginx)", 24, TEXT, 800))
+    b.append(t(458, 726, "opt-in label set", 21, MUTED, 500))
+    b.append(heptagon(520, 800, 40, RED, 2.5, 0.12))
+    b.append(f'<path d="M506,786 L534,814 M534,786 L506,814" stroke="{RED}" stroke-width="4.5" stroke-linecap="round"/>')
+    b.append(t(520, 874, "bad release", 18, RED, 700, "middle"))
+    b.append(f'<path d="M570,800 L680,800" stroke="{TEAL}" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arTeal)"/>')
+    b.append(t(625, 786, "rollback", 17, TEAL, 800, "middle"))
+    b.append(heptagon(734, 800, 40, GREEN, 2.5, 0.12))
+    b.append(f'<path d="M716,801 L729,814 L753,787" stroke="{GREEN}" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    b.append(t(734, 874, "known-good", 18, GREEN, 700, "middle"))
 
-    b.append(rect(805, 572, 220, 96, PANEL, BORDER, 14))
-    b.append(t(825, 602, "Uptime ticker", 15, TEXT, 700))
-    b.append(t(825, 630, "200 200 000 000", 13, RED, 600, family=MONO))
-    b.append(t(825, 652, "200 200 200 200", 13, GREEN, 600, family=MONO))
-    b.append(rect(805, 684, 220, 96, PANEL, BORDER, 14))
-    b.append(t(825, 714, "Kubernetes Events", 15, TEXT, 700))
-    b.append(t(825, 738, "audit trail of every", 13, MUTED, 500))
-    b.append(t(825, 758, "decision + Prometheus", 13, MUTED, 500))
+    b.append(rect(832, 652, 232, 118, PANEL, BORDER, 16, 2))
+    b.append(t(852, 692, "Uptime ticker", 21, TEXT, 800))
+    b.append(t(852, 724, "200 000", 20, RED, 700, family=MONO))
+    b.append(t(852, 752, "200 200", 20, GREEN, 700, family=MONO))
+    b.append(rect(832, 784, 232, 118, PANEL, BORDER, 16, 2))
+    b.append(t(852, 824, "K8s Events", 21, TEXT, 800))
+    b.append(t(852, 856, "audit trail +", 21, MUTED, 500))
+    b.append(t(852, 884, "Prometheus", 21, MUTED, 500))
 
-    # ECR -> agent (pull)
-    b.append(f'<path d="M318,495 C360,495 372,380 413,380" stroke="{ORANGE}" stroke-width="2.2" fill="none" stroke-dasharray="6 5" marker-end="url(#arOrange)"/>')
-    b.append(t(326, 412, "pull", 13, ORANGE, 600))
+    # right column: Nova Pro, STS, least privilege
+    b.append(rect(1150, 160, 330, 270, "#1A1636", PURPLE, 18, 3, 'filter="url(#glow)"'))
+    b.append(spark(1180, 200, 15))
+    b.append(t(1206, 210, "Amazon Nova Pro", 27, PURPLE, 800))
+    b.append(t(1176, 248, "the LLM on Amazon Bedrock", 20, TEXT, 600))
+    for i, s in enumerate(["Converse API, temp 0", "in: events + logs", "out: root cause +", "one action (JSON)"]):
+        b.append(t(1176, 296 + i * 31, s, 21, MUTED, 500))
+    b.append(f'<path d="M1066,330 L1146,300" stroke="{PURPLE}" stroke-width="3.5" fill="none" marker-start="url(#arPurple)" marker-end="url(#arPurple)"/>')
 
-    # right column: Bedrock, STS, IAM
-    b.append(rect(1160, 185, 272, 190, "#1A1636", PURPLE, 16, 2.5, 'filter="url(#glow)"'))
-    b.append(spark(1186, 216, 11))
-    b.append(t(1206, 223, "Amazon Nova Pro", 20, PURPLE, 800))
-    b.append(t(1206, 245, "the LLM · on Amazon Bedrock", 13, MUTED, 600))
+    b.append(rect(1150, 480, 330, 150, PANEL, BLUE, 18, 2.5))
+    b.append(box_title(1170, 526, "AWS STS", "IRSA: short-lived", BLUE, sub_size=21))
+    b.append(t(1198, 590, "credentials, no keys", 21, MUTED, 500))
+    b.append(f'<path d="M1066,470 C1110,470 1110,560 1146,560" stroke="{BLUE}" stroke-width="3" fill="none" marker-end="url(#arTeal)"/>')
 
-    for i, s in enumerate(["Converse API · temperature 0", "evidence in, JSON out:", "root cause · action ·", "revision · confidence"]):
-        b.append(t(1200, 278 + i * 22, s, 13, TEXT if i == 0 else MUTED, 600 if i == 0 else 500))
-    b.append(f'<path d="M1027,300 L1156,282" stroke="{PURPLE}" stroke-width="2.5" fill="none" marker-start="url(#arPurple)" marker-end="url(#arPurple)"/>')
-    b.append(t(1115, 250, "LLM", 13, PURPLE, 800, "middle") + t(1115, 268, "diagnosis", 13, PURPLE, 700, "middle"))
+    b.append(rect(1150, 680, 330, 200, PANEL, BORDER, 18, 2))
+    b.append(box_title(1170, 736, "Least privilege", "", GREEN))
+    for i, s in enumerate(["IAM: one model only", "K8s: one namespace", "no access to Secrets"]):
+        b.append(t(1198, 784 + i * 36, s, 22, MUTED, 500))
 
-    b.append(rect(1160, 420, 272, 140, PANEL, BLUE, 16, 1.8))
-    b.append(box_title(1176, 456, "AWS STS", "short-lived credentials", BLUE))
-    b.append(t(1200, 508, "AssumeRoleWithWebIdentity", 13, TEXT, 600, family=MONO))
-    b.append(t(1200, 530, "via the cluster's OIDC provider", 13, MUTED, 500))
-    b.append(f'<path d="M1027,410 C1100,410 1110,480 1156,480" stroke="{BLUE}" stroke-width="2.2" fill="none" marker-end="url(#arTeal)"/>')
-    b.append(t(1098, 470, "IRSA", 13, BLUE, 700))
-
-    b.append(rect(1160, 600, 272, 200, PANEL, BORDER, 16))
-    b.append(box_title(1176, 636, "Least privilege", "", GREEN))
-    for i, s in enumerate(["IAM: bedrock:InvokeModel", "on ONE model, nothing else", "", "Kubernetes: a Role in demo", "(not a ClusterRole), no", "access to Secrets"]):
-        b.append(t(1200, 672 + i * 21, s, 13, MUTED if s else MUTED, 500))
-
-    # guardrails strip
-    b.append(t(48, 868, "Guardrails in src/guardrails.py · the model suggests, the code decides", 15, YELLOW, 700))
-    x = 48
-    for g in ["Action allowlist per failure", "Known-good rollback only", "Logs untrusted + redacted", "Confidence gate",
-              "Circuit breaker 3/h", "Memory cap 512Mi", "Opt-in label", "Dry-run mode"]:
-        c, w = chip(x, 884, g, YELLOW, 12, pad=10, h=28, fill_op=0.08)
-        b.append(c)
-        x += w + 8
-    return svg(W, H, "\n".join(b), "Architecture of the self-healing agent on Amazon EKS with Amazon Bedrock")
+    # guardrails, two rows
+    b.append(t(40, 1000, "Guardrails: the LLM suggests, the code decides", 28, YELLOW, 800))
+    rows = [["Allowed actions per failure", "Known-good rollback only", "Logs untrusted + redacted", "Confidence gate"],
+            ["Circuit breaker 3/hour", "Memory cap 512Mi", "Opt-in label", "Dry-run mode"]]
+    for r, row in enumerate(rows):
+        x = 40
+        for g in row:
+            c, w = chip(x, 1022 + r * 54, g, YELLOW, 20, pad=14, h=44, fill_op=0.09)
+            b.append(c)
+            x += w + 12
+    return svg(W, H, "\n".join(b), "Architecture: the agent in Amazon EKS asks the Amazon Nova Pro LLM on Amazon Bedrock and acts only when the guardrails allow it")
 
 
 # ─── 3. Heal loop ────────────────────────────────────────────────────────────
 
 def loop():
-    W, H = 1240, 720
-    cx, cy, rx, ry = 620, 380, 430, 225
+    W, H = 1240, 820
+    cx, cy, rx, ry = 620, 450, 420, 250
     b = [defs(), f'<rect width="{W}" height="{H}" fill="url(#bg)"/>', f'<rect width="{W}" height="{H}" fill="url(#grid)"/>']
-    b.append(t(48, 56, "The self-healing loop", 30, TEXT, 800))
-    b.append(t(48, 84, "Runs every 15 seconds. The Amazon Nova Pro LLM diagnoses; every fix passes the guardrails and is verified before it counts.", 15, MUTED, 500))
-    b.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="{TEAL}" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round" stroke-opacity="0.8"/>')
-    # arrowheads at midpoints (clockwise)
+    b.append(t(40, 62, "The self-healing loop", 42, TEXT, 800))
+    b.append(t(40, 100, "Every 15 seconds. The LLM diagnoses, the code decides, the result is verified.", 22, MUTED, 500))
+    b.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="{TEAL}" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" stroke-opacity="0.8"/>')
     for deg in (-60, 0, 60, 120, 180, 240):
         th = math.radians(deg)
         px, py = cx + rx * math.cos(th), cy + ry * math.sin(th)
         ang = math.degrees(math.atan2(ry * math.cos(th), -rx * math.sin(th)))
-        b.append(f'<path d="M-9,-8 L9,0 L-9,8 z" fill="{TEAL}" transform="translate({px:.1f},{py:.1f}) rotate({ang:.1f})"/>')
+        b.append(f'<path d="M-11,-10 L11,0 L-11,10 z" fill="{TEAL}" transform="translate({px:.1f},{py:.1f}) rotate({ang:.1f})"/>')
     nodes = [
-        (-90, "1  Detect", ["CrashLoopBackOff · OOMKilled", "ImagePullBackOff · config errors"], TEAL),
-        (-30, "2  Collect evidence", ["events · logs (secrets redacted)", "known-good revisions"], TEAL),
-        (30, "3  Ask the Nova Pro LLM", ["Amazon Bedrock · Converse API", "root cause + one action (JSON)"], PURPLE),
-        (90, "4  Guardrails check", ["allowed action? known-good rev?", "confident? budget left?"], YELLOW),
-        (150, "5  Act", ["rollback · restart pod", "+memory · or alert only"], ORANGE),
-        (210, "6  Verify and record", ["newest revision fully ready", "Kubernetes Event + metrics"], GREEN),
+        (-90, "1 Detect", ["crash · OOM · bad image", "config errors"], TEAL),
+        (-30, "2 Collect evidence", ["events + logs (redacted)", "known-good revisions"], TEAL),
+        (30, "3 Ask Nova Pro LLM", ["on Amazon Bedrock", "root cause + one action"], PURPLE),
+        (90, "4 Guardrails check", ["allowed? known-good?", "confident? budget left?"], YELLOW),
+        (150, "5 Act", ["rollback · restart", "+memory · or alert"], ORANGE),
+        (210, "6 Verify + record", ["newest revision ready", "Event + metrics"], GREEN),
     ]
-    bw, bh = 280, 100
+    bw, bh = 320, 124
     for deg, title, lines, col in nodes:
         th = math.radians(deg)
         nx, ny = cx + rx * math.cos(th), cy + ry * math.sin(th)
         x, y = nx - bw / 2, ny - bh / 2
         llm = col == PURPLE
-        b.append(rect(x, y, bw, bh, "#1A1636" if llm else PANEL, col, 16, 2.5 if llm else 2,
+        b.append(rect(x, y, bw, bh, "#1A1636" if llm else PANEL, col, 18, 3 if llm else 2.5,
                       'filter="url(#glow)"' if llm else 'filter="url(#shadow)"'))
+        b.append(f'<rect x="{x:.1f}" y="{y + 20:.1f}" width="5" height="{bh - 40}" rx="2.5" fill="{col}"/>')
+        b.append(t(x + 24, y + 40, title, 24, col, 800))
         if llm:
-            b.append(spark(x + bw - 24, y + 26, 10))
-        b.append(f'<rect x="{x:.1f}" y="{y + 18:.1f}" width="4" height="{bh - 36}" rx="2" fill="{col}"/>')
-        b.append(t(x + 22, y + 34, title, 18, col, 800))
+            b.append(spark(x + bw - 28, y + 32, 13))
         for i, l in enumerate(lines):
-            b.append(t(x + 22, y + 60 + i * 21, l, 13.5, MUTED, 500))
-    # center
-    b.append(shield(cx, cy - 46, 40, YELLOW))
-    b.append(t(cx, cy + 34, "THE LLM SUGGESTS.", 20, TEXT, 800, "middle", extra='letter-spacing="1.5"'))
-    b.append(t(cx, cy + 62, "THE CODE DECIDES.", 20, YELLOW, 800, "middle", extra='letter-spacing="1.5"'))
-    b.append(t(cx, cy + 90, "22 unit tests, including a prompt-injection case", 13, DIM, 500, "middle"))
-    # blocked branch from node 4 (bottom)
+            b.append(t(x + 24, y + 74 + i * 28, l, 19, MUTED, 500))
+    b.append(shield(cx, cy - 58, 46, YELLOW))
+    b.append(t(cx, cy + 36, "THE LLM SUGGESTS.", 28, TEXT, 800, "middle", extra='letter-spacing="1"'))
+    b.append(t(cx, cy + 74, "THE CODE DECIDES.", 28, YELLOW, 800, "middle", extra='letter-spacing="1"'))
+    # blocked branch from node 4
     by = cy + ry
-    b.append(f'<path d="M{cx + 140},{by + 20} C{cx + 200},{by + 20} {cx + 205},{by + 52} {cx + 252},{by + 52}" stroke="{RED}" stroke-width="2.2" fill="none" stroke-dasharray="6 5" marker-end="url(#arRed)"/>')
-    b.append(rect(cx + 256, by + 30, 330, 46, RED, RED, 23, 1.2, 'fill-opacity="0.10" stroke-opacity="0.6"'))
-    b.append(t(cx + 421, by + 59, "blocked → ALERT_ONLY: a human gets the diagnosis", 13, RED, 700, "middle"))
-    return svg(W, H, "\n".join(b), "The self-healing loop: detect, collect evidence, ask Nova Pro, guardrails, act, verify")
+    b.append(f'<path d="M{cx + 160},{by + 10} C{cx + 200},{by + 10} {cx + 205},{by + 52} {cx + 236},{by + 52}" stroke="{RED}" stroke-width="3" fill="none" stroke-dasharray="7 6" marker-end="url(#arRed)"/>')
+    b.append(rect(cx + 240, by + 28, 350, 50, RED, RED, 25, 1.5, 'fill-opacity="0.12" stroke-opacity="0.7"'))
+    b.append(t(cx + 415, by + 60, "blocked → alert a human", 20, RED, 800, "middle"))
+    return svg(W, H, "\n".join(b), "The self-healing loop: detect, collect evidence, ask the Nova Pro LLM, guardrails check, act, verify")
 
 
-for name, fn in [("banner.svg", banner), ("architecture.svg", architecture), ("heal-loop.svg", loop)]:
-    (OUT / name).write_text(fn(), encoding="utf-8")
-    print("wrote", OUT / name)
+if __name__ == "__main__":
+    for name, fn in [("banner.svg", banner), ("architecture.svg", architecture), ("heal-loop.svg", loop)]:
+        (OUT / name).write_text(fn(), encoding="utf-8")
+        print("wrote", OUT / name)
