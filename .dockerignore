@@ -1,0 +1,11 @@
+.git
+.github
+docs
+tests
+iam
+infra
+k8s
+*.md
+__pycache__
+.venv
+venv

@@ -1,0 +1,50 @@
+# Apply with:  envsubst '${AGENT_ROLE_ARN}' < k8s/20-agent-rbac.yaml | kubectl apply -f -
+#
+# ServiceAccount: linked to an IAM role through IRSA, so the agent gets
+# short-lived AWS credentials and no access keys exist anywhere.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: self-healing-agent
+  namespace: self-healing-system
+  annotations:
+    eks.amazonaws.com/role-arn: ${AGENT_ROLE_ARN}
+---
+# Role, not ClusterRole: the agent can act in the demo namespace only.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: self-healing-agent
+  namespace: demo
+rules:
+  # Read the evidence
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "events"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch"]
+  # The only changes it can make
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["delete"]                # RESTART_POD
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["patch"]                 # ROLLBACK, INCREASE_MEMORY, known-good annotation
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create"]                # audit trail on the Deployment
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: self-healing-agent
+  namespace: demo
+subjects:
+  - kind: ServiceAccount
+    name: self-healing-agent
+    namespace: self-healing-system
+roleRef:
+  kind: Role
+  name: self-healing-agent
+  apiGroup: rbac.authorization.k8s.io

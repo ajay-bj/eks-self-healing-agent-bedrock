@@ -1,0 +1,108 @@
+# Demo workload for the agent to watch and heal.
+#
+# Two choices here make the demo honest:
+#   - The label self-healing/enabled: "true" opts this Deployment in. The agent
+#     ignores every Deployment without it.
+#   - strategy: Recreate stops the old pod before starting the new one, so a bad
+#     change really takes the site down. With the default RollingUpdate,
+#     Kubernetes keeps the old pod serving and the rollout just hangs, which is
+#     safer but harder to see in a demo. The agent handles both.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-web
+  namespace: demo
+  labels:
+    app: demo-web
+    self-healing/enabled: "true"
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: demo-web
+  template:
+    metadata:
+      labels:
+        app: demo-web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          volumeMounts:
+            - name: html
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: html
+          configMap:
+            name: demo-web-html
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: demo-web-html
+  namespace: demo
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Demo web: watched by a self-healing agent</title>
+      <style>
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0;
+               display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { text-align: center; padding: 48px 40px; border: 1px solid #334155; border-radius: 16px;
+                background: #1e293b; max-width: 560px; width: 90%; }
+        h1 { margin: 0 0 12px; font-size: 2em; }
+        .ok { color: #4ade80; font-size: 1.4em; margin: 16px 0; }
+        p { color: #94a3b8; line-height: 1.6; }
+      </style>
+    </head>
+    <body>
+      <div class="card">
+        <h1>Demo web</h1>
+        <div class="ok">● Service healthy</div>
+        <p>A self-healing agent running on Amazon EKS is watching this page.
+           Break it, and Amazon Bedrock diagnoses the failure while the agent fixes it.</p>
+      </div>
+    </body>
+    </html>
+---
+# ClusterIP only: open it with `kubectl port-forward`, nothing is exposed to the internet.
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-web
+  namespace: demo
+spec:
+  type: ClusterIP
+  selector:
+    app: demo-web
+  ports:
+    - port: 80
+      targetPort: 80

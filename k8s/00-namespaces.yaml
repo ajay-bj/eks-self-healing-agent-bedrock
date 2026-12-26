@@ -1,0 +1,12 @@
+# demo                -> the workload the agent watches and is allowed to fix
+# self-healing-system -> the agent itself (it has no rights in its own namespace,
+#                        so it can never "fix" itself)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: self-healing-system

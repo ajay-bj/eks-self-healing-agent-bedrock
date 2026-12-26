@@ -1,0 +1,28 @@
+# eksctl create cluster -f infra/cluster.yaml   (about 15-20 minutes)
+#
+# Built for a cheap, short-lived demo:
+#   - no Kubernetes version pinned: eksctl uses its current default. Avoid
+#     versions in extended support, which cost $0.60/hour instead of $0.10/hour.
+#   - no NAT gateway: one node in a public subnet reaches ECR and Bedrock directly.
+#   - IAM OIDC provider on, for IRSA (no access keys in the cluster).
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: self-healing-demo
+  region: us-east-1
+
+iam:
+  withOIDC: true
+
+vpc:
+  nat:
+    gateway: Disable
+
+managedNodeGroups:
+  - name: demo-nodes
+    instanceType: t3.medium
+    desiredCapacity: 1
+    minSize: 1
+    maxSize: 2
+    privateNetworking: false

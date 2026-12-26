@@ -1,0 +1,77 @@
+# Apply with:  envsubst '${AGENT_IMAGE}' < k8s/30-agent.yaml | kubectl apply -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: self-healing-agent
+  namespace: self-healing-system
+  labels:
+    app: self-healing-agent
+spec:
+  replicas: 1   # one decision-maker at a time
+  selector:
+    matchLabels:
+      app: self-healing-agent
+  template:
+    metadata:
+      labels:
+        app: self-healing-agent
+    spec:
+      serviceAccountName: self-healing-agent
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: agent
+          image: ${AGENT_IMAGE}
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: MODE
+              value: "auto"        # "dry-run" = suggest only, change nothing
+            - name: WATCH_NAMESPACE
+              value: "demo"
+            - name: BEDROCK_REGION
+              value: "us-east-1"
+            - name: BEDROCK_MODEL_ID
+              value: "amazon.nova-pro-v1:0"
+            - name: CHECK_INTERVAL_SECONDS
+              value: "15"
+            - name: COOLDOWN_SECONDS
+              value: "60"          # short, so demos can run back to back
+            - name: MAX_ACTIONS_PER_HOUR
+              value: "3"           # circuit breaker per Deployment
+            - name: MAX_MEMORY_MI
+              value: "512"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 30
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
