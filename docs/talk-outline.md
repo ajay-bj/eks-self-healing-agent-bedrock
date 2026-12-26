@@ -38,7 +38,7 @@ Show the architecture diagram from the README, then name the parts:
 
 ## Live demo
 
-Follow [demo-script.md](demo-script.md). If you are short on time, run Demo 1 (rollback), Demo 3 (logs explain the crash) and Demo 4 (refuses to guess).
+Follow [Lab 06](lab/06-self-healing-demos.md). If you are short on time, run Demo 1 (rollback), Demo 3 (logs explain the crash) and Demo 4 (refuses to guess).
 
 ## Questions to prepare for
 

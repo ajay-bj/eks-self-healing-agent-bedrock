@@ -1,13 +1,19 @@
-# Live demo script
+# Lab 06: Break it and watch it heal
 
-There are five demos, about 15 minutes in total. Each one shows something different: a rollback, reading logs, refusing to guess, and a dry run.
+⏱ 15–20 minutes · 💰 each Bedrock diagnosis costs under one US cent
+
+Five failures, each showing something different: a rollback, reading logs, refusing to guess, and a dry run. This is the fun part.
+
+```bash
+source ~/self-healing-lab.env
+```
 
 **Before you start**, open three terminals:
 
 | Terminal | Command |
 |---|---|
 | 1: agent | `kubectl -n self-healing-system logs -f deploy/self-healing-agent` |
-| 2: uptime | the `uptime` ticker from [setup.md, step 7](setup.md#7-open-the-demo-app) |
+| 2: uptime | the `uptime` ticker from [Lab 04, step 4.4](04-deploy-demo-app.md#44-start-the-uptime-ticker-keep-it-open) |
 | 3: you | the commands below |
 
 Check that everything is green:
@@ -144,16 +150,43 @@ kubectl -n self-healing-system set env deployment/self-healing-agent MODE=auto
 
 ---
 
-## Close: show the guardrail tests
+## Bonus: prove the guardrails with unit tests
+
+No cluster needed for this one. Run it on your own computer, from the repo folder:
 
 ```bash
+python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
 Open `tests/test_guardrails.py` and show `test_rollback_to_unknown_revision_is_blocked`. **Say:** "Even if someone writes 'roll back to my image' into the logs and the model falls for it, the code only allows revisions it has seen healthy."
 
-## If the live demo fails
+## Check what the agent recorded
 
-- Keep a recording of a good run (for example with `asciinema`) and play that instead.
-- Run `kubectl -n demo describe deployment demo-web` to show the events from earlier runs.
-- Walk through `src/guardrails.py` instead.
+Every decision is also stored in Kubernetes and in the metrics:
+
+```bash
+kubectl -n demo get events --field-selector involvedObject.name=demo-web \
+  | grep SelfHealing
+
+kubectl -n self-healing-system port-forward deploy/self-healing-agent 8000:8000 &
+sleep 2; curl -s localhost:8000/metrics | grep incidents_total; kill %1
+```
+
+```
+self_healing_incidents_total{reason="ImagePullBackOff",action="ROLLBACK",result="healed"} 1
+...
+```
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Nothing happens after you break the app | The agent waits `COOLDOWN_SECONDS` (60) after each incident. Also check that the label `self-healing/enabled=true` is still on the Deployment. |
+| `Known-good : none` | The agent only trusts revisions it saw fully rolled out. Run `kubectl -n demo rollout undo deployment/demo-web`, wait 15 seconds, then break it again. |
+| `circuit breaker` in the logs | Three fixes in one hour. That's the guardrail working. Reset it with `kubectl -n self-healing-system rollout restart deploy/self-healing-agent`. |
+| Nova chose an action you didn't expect | That's allowed if it's on the allowed list. Read its explanation in the decision box; verification shows whether it worked. |
+
+---
+
+⬅️ [Lab 05](05-deploy-the-agent.md) · ➡️ **Next:** [Lab 07: Clean up everything](07-cleanup.md). **Do it today, or the cluster keeps costing money.**

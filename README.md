@@ -10,6 +10,8 @@ Pod fails → agent detects it (15 s) → collects events + logs → Amazon Nova
           → guardrails check the suggestion → agent applies it (or only reports) → verifies the rollout
 ```
 
+> **🧪 Build it yourself:** a step-by-step lab takes you from an empty AWS account to a self-healing cluster, and back to zero cost, in about 90 minutes. Every step has a check, so you know it worked before you move on. **[Start the lab →](#hands-on-lab-step-by-step)**
+
 ## Why this is more than a restart loop
 
 Kubernetes already restarts crashed containers. It cannot tell *why* they crashed, so a bad image tag or a wrong memory limit stays broken forever. This agent:
@@ -68,30 +70,35 @@ All of these rules live in [`src/guardrails.py`](src/guardrails.py) and are cove
 
 Every incident ends with verification: the agent waits until the **newest** revision is fully ready, like `kubectl rollout status`, before it reports "healed".
 
-## Quick start
+## Hands-on lab (step by step)
 
-You need AWS CLI v2, `eksctl`, `kubectl` and `envsubst`, and access to Amazon Nova Pro in `us-east-1`. Run the commands in a bash shell (AWS CloudShell, Linux, macOS, WSL or Git Bash).
+Follow the labs in order. Each one says how long it takes and what it costs, and ends with **✅ checks** showing exactly what you should see.
+
+| # | Lab | What you do | Time |
+|---|---|---|---|
+| 00 | [Prerequisites](docs/lab/00-prerequisites.md) | Install the tools, sign in the AWS CLI, test Amazon Nova Pro, save your variables | 15 min |
+| 01 | [Create the EKS cluster](docs/lab/01-create-eks-cluster.md) | Use eksctl to create one node and an IAM OIDC provider; check the nodes and OIDC | 20 min |
+| 02 | [IAM role for the agent (IRSA)](docs/lab/02-iam-for-the-agent.md) | Create a role only the agent's service account can use, allowed to invoke one model | 5 min |
+| 03 | [Build and push the image](docs/lab/03-build-and-push-image.md) | Use GitHub Actions with OIDC (no secrets), or Docker; check the image in ECR | 10 min |
+| 04 | [Deploy the demo app](docs/lab/04-deploy-demo-app.md) | Create the namespaces, deploy the nginx app and start the uptime ticker | 5 min |
+| 05 | [Deploy the agent and check it](docs/lab/05-deploy-the-agent.md) | Check RBAC with `can-i`, IRSA credentials, a Bedrock call from the pod, the logs and the metrics | 10 min |
+| 06 | [Break it and watch it heal](docs/lab/06-self-healing-demos.md) | Five failures: bad image, OOM, config crash, missing Secret, dry-run | 20 min |
+| 07 | [Clean up everything](docs/lab/07-cleanup.md) | Delete it all in reverse order, then check every resource is gone | 15 min |
+
+**You need:** an AWS account you can experiment in, a bash terminal (Git Bash, WSL, macOS or Linux), and about $0.50 for the session.
+
+**Already know the tools?** This is the short version:
 
 ```bash
-# 1. Cluster (about 15-20 minutes)
-eksctl create cluster -f infra/cluster.yaml
-
-# 2. IAM role for the agent (IRSA) and an ECR repository: see docs/setup.md
-# 3. Push to GitHub: Actions runs the tests, builds the image and pushes it to ECR
-
-# 4. Deploy
-kubectl apply -f k8s/00-namespaces.yaml -f k8s/10-demo-app.yaml
+eksctl create cluster -f infra/cluster.yaml                       # Lab 01
+# Lab 02: IAM role (IRSA) · Lab 03: image in ECR
+kubectl apply -f k8s/00-namespaces.yaml -f k8s/10-demo-app.yaml   # Lab 04
 envsubst '${AGENT_ROLE_ARN}' < k8s/20-agent-rbac.yaml | kubectl apply -f -
-envsubst '${AGENT_IMAGE}'    < k8s/30-agent.yaml      | kubectl apply -f -
-
-# 5. Watch it work
-kubectl -n self-healing-system logs -f deploy/self-healing-agent
-kubectl -n demo set image deployment/demo-web nginx=nginx:9.9-does-not-exist
+envsubst '${AGENT_IMAGE}'    < k8s/30-agent.yaml      | kubectl apply -f -   # Lab 05
+kubectl -n demo set image deployment/demo-web nginx=nginx:9.9-does-not-exist  # Lab 06
 ```
 
-- **Full step-by-step setup:** [docs/setup.md](docs/setup.md)
-- **Five live demos with expected output:** [docs/demo-script.md](docs/demo-script.md)
-- **Design, prompt and guardrails in detail:** [docs/how-it-works.md](docs/how-it-works.md)
+For the design, the prompt and every guardrail in detail, see [docs/how-it-works.md](docs/how-it-works.md).
 
 ## Example run
 
@@ -150,7 +157,8 @@ Endpoints on port 8000: `/healthz` (fails if the watch loop stalls) and `/metric
 ├── k8s/                 # namespaces, demo app, RBAC, agent
 ├── iam/                 # least-privilege IAM policies (templates for envsubst)
 ├── infra/cluster.yaml   # eksctl cluster config for a low-cost demo
-├── docs/                # setup, demo script, design, talk outline
+├── docs/lab/            # the step-by-step hands-on lab (00–07)
+├── docs/                # design notes and a talk outline
 └── .github/workflows/   # tests → build → push to ECR with GitHub OIDC
 ```
 
@@ -164,7 +172,7 @@ Endpoints on port 8000: `/healthz` (fails if the watch loop stalls) and `/metric
 | ECR | cents per month |
 | **A 3-hour demo session** | **about $0.50** |
 
-The cluster config has no NAT gateway, which saves about $0.045 per hour. **Delete everything when you finish:** [cleanup steps](docs/setup.md#cleanup).
+The cluster config has no NAT gateway, which saves about $0.045 per hour. **Delete everything when you finish:** [Lab 07](docs/lab/07-cleanup.md).
 
 ## Limitations and roadmap
 

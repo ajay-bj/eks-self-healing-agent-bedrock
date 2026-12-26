@@ -1,0 +1,129 @@
+# Lab 03: Build and push the agent image
+
+⏱ 10 minutes · 💰 a few cents per month for ECR storage
+
+By the end of this step the agent's container image will be in **Amazon ECR**. There are two ways to get it there. Choose one:
+
+| | Option A: GitHub Actions + OIDC | Option B: build it yourself |
+|---|---|---|
+| You need | A fork of this repo and the GitHub CLI | Docker Desktop, or Docker on Linux |
+| You learn | Keyless CI/CD from GitHub to AWS | The basic ECR workflow |
+| Access keys | None | None (it uses your CLI sign-in) |
+
+```bash
+source ~/self-healing-lab.env
+```
+
+---
+
+## 3.1 Create the ECR repository (both options)
+
+```bash
+aws ecr create-repository --repository-name self-healing-agent \
+  --image-scanning-configuration scanOnPush=true --region $AWS_REGION \
+  --query repository.repositoryUri --output text
+
+echo "export AGENT_IMAGE=$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/self-healing-agent:latest" >> ~/self-healing-lab.env
+source ~/self-healing-lab.env
+```
+
+```
+<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/self-healing-agent
+```
+
+---
+
+## Option A: GitHub Actions with OIDC (no stored secrets)
+
+GitHub proves to AWS which repo and branch a workflow runs from. AWS then gives it a short-lived role for that run only.
+
+### A1. Create GitHub's OIDC provider in your account
+
+Do this once per AWS account. If it already exists, the command reports `EntityAlreadyExists`, which is fine.
+
+```bash
+aws iam create-open-id-connect-provider \
+  --url https://token.actions.githubusercontent.com \
+  --client-id-list sts.amazonaws.com
+```
+
+### A2. Create the CI role
+
+Open [`iam/github-oidc-trust-policy.json`](../../iam/github-oidc-trust-policy.json). Only the `master` branch of **your** repo may use this role. The permission policy, [`iam/github-ecr-push-policy.json`](../../iam/github-ecr-push-policy.json), can push to one ECR repository only.
+
+```bash
+envsubst < iam/github-oidc-trust-policy.json | grep sub   # check: repo:<you>/eks-self-healing-agent-bedrock:ref:refs/heads/master
+
+aws iam create-role --role-name github-actions-ecr-push \
+  --assume-role-policy-document "$(envsubst < iam/github-oidc-trust-policy.json)" \
+  --query Role.Arn --output text
+
+aws iam put-role-policy --role-name github-actions-ecr-push \
+  --policy-name ecr-push \
+  --policy-document "$(envsubst < iam/github-ecr-push-policy.json)"
+```
+
+### A3. Tell your repo which role to use
+
+The role ARN is not a secret, so store it as a repository **variable**:
+
+```bash
+gh auth login     # only the first time
+gh variable set AWS_ROLE_ARN -R $GITHUB_REPO --body "arn:aws:iam::$ACCOUNT_ID:role/github-actions-ecr-push"
+```
+
+You can also do this in the browser: **Settings → Secrets and variables → Actions → Variables → New repository variable**.
+
+### A4. Run the pipeline
+
+```bash
+gh workflow run ci.yml -R $GITHUB_REPO --ref master
+sleep 10
+gh run watch -R $GITHUB_REPO --exit-status \
+  $(gh run list -R $GITHUB_REPO --workflow ci.yml --limit 1 --json databaseId --jq '.[0].databaseId')
+```
+
+### ✅ Expected output
+
+```
+✓ test             (22 unit tests)
+✓ build-and-push   Pushed <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/self-healing-agent:<sha>
+```
+
+If `build-and-push` is **skipped**, the `AWS_ROLE_ARN` variable is missing (step A3).
+
+---
+
+## Option B: build and push with Docker
+
+```bash
+aws ecr get-login-password --region $AWS_REGION \
+  | docker login --username AWS --password-stdin $ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
+
+docker build --platform linux/amd64 -t $AGENT_IMAGE .
+docker push $AGENT_IMAGE
+```
+
+`--platform linux/amd64` matters on Apple Silicon Macs, because the cluster's node is x86.
+
+---
+
+## 3.2 ✅ Check that the image is in ECR (both options)
+
+```bash
+aws ecr describe-images --repository-name self-healing-agent --region $AWS_REGION \
+  --query 'imageDetails[].imageTags' --output text
+```
+
+You should see `latest`, plus a commit SHA if you used Option A.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `Not authorized to perform sts:AssumeRoleWithWebIdentity` in Actions | `GITHUB_REPO` or `GITHUB_BRANCH` in the trust policy doesn't match your fork. Fix `~/self-healing-lab.env`, then rerun A2 using `aws iam update-assume-role-policy` in place of `create-role`. |
+| `no basic auth credentials` on `docker push` | Run the `docker login` line again. Its token expires after 12 hours. |
+
+---
+
+⬅️ [Lab 02](02-iam-for-the-agent.md) · ➡️ **Next:** [Lab 04: Deploy the demo app](04-deploy-demo-app.md)

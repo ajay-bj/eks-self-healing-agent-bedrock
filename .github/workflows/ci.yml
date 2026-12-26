@@ -1,9 +1,10 @@
-﻿name: ci
+name: ci
 
 on:
   push:
     branches: [master]
   pull_request:
+  workflow_dispatch:   # run by hand: gh workflow run ci.yml
 
 permissions:
   contents: read
@@ -21,8 +22,8 @@ jobs:
 
   build-and-push:
     needs: test
-    # Skipped until the repository variable AWS_ROLE_ARN exists (docs/setup.md, step 5)
-    if: github.event_name == 'push' && vars.AWS_ROLE_ARN != ''
+    # Skipped until the repository variable AWS_ROLE_ARN exists (docs/lab/03-build-and-push-image.md)
+    if: github.event_name != 'pull_request' && vars.AWS_ROLE_ARN != ''
     runs-on: ubuntu-latest
     permissions:
       contents: read
