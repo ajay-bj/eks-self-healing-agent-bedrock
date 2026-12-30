@@ -9,6 +9,8 @@ source ~/self-healing-lab.env
 echo "$AGENT_ROLE_ARN  $AGENT_IMAGE"   # both must be set (Labs 02 and 03)
 ```
 
+The first line loads your saved settings (created in [Lab 00, step 0.6](00-prerequisites.md#06-save-your-variables)). The second prints values that contain your account ID, so blur them if you share your screen.
+
 ---
 
 ## 5.1 Deploy the service account and its permissions

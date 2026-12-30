@@ -118,7 +118,17 @@ cd eks-self-healing-agent-bedrock
 
 ## 0.6 Save your variables
 
-Every step uses the same values. Save them in a file, so a new terminal can load them with one command:
+**What this is, in plain words.** The labs use the same few values again and again: your AWS region, the cluster's name, your AWS account number and your GitHub repository. Instead of typing them into every command, you write them once into a small text file in your home folder, `~/self-healing-lab.env` (`~` means your home folder). After that, commands can say `$CLUSTER` or `$AWS_REGION`, and the terminal fills in the value.
+
+- `cat > ~/self-healing-lab.env <<EOF` … `EOF` **creates** the file and writes the lines in between into it.
+- Each `export NAME=value` line is one setting. `$(aws sts get-caller-identity ...)` asks AWS for your account number and puts it in.
+- `source ~/self-healing-lab.env` **loads** the file into the terminal you are using.
+
+A terminal forgets these values when you close it. That's why **every lab starts with `source ~/self-healing-lab.env`**: run it once in each new terminal window or tab. You create the file **only once, here**. Some later steps add a line to it (`>>` adds to the end of a file), and [Lab 07](07-cleanup.md) deletes it.
+
+> ⚠️ **Replace `<your-github-user>` with your GitHub user name _before_ you press Enter.** If you leave it in, `source` fails with `bash: your-github-user: No such file or directory`. To fix that, run the block again with your name in it.
+
+Run this once:
 
 ```bash
 cat > ~/self-healing-lab.env <<EOF
@@ -131,7 +141,9 @@ EOF
 source ~/self-healing-lab.env
 ```
 
-Replace `<your-github-user>` before you run it. You only need it for Option A in Lab 03.
+`GITHUB_REPO` is only used for Option A in Lab 03, but the line must still be valid.
+
+> **Run every lab command from the repo's main folder** (`eks-self-healing-agent-bedrock`), not from a sub-folder such as `infra/`. Paths like `infra/cluster.yaml` are relative to the main folder. Run `pwd` if you're not sure where you are.
 
 ### ✅ Check
 

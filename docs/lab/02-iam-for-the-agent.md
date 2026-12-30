@@ -8,6 +8,8 @@ By the end of this step you will have an IAM role that **only** the agent's Kube
 source ~/self-healing-lab.env
 ```
 
+This loads your saved settings into the terminal (the file was created in [Lab 00, step 0.6](00-prerequisites.md#06-save-your-variables)). Run it once in every new terminal, from the repo's main folder.
+
 ---
 
 ## How IRSA works, in 4 lines
@@ -18,6 +20,10 @@ source ~/self-healing-lab.env
 4. The AWS SDK in the pod does all of this automatically. **No access keys exist anywhere.**
 
 ## 2.1 Read the two policies
+
+> 📖 **Read only: don't paste these into the terminal.** The `json` blocks below are short pieces of the policy files, shown so you can see what they allow. The commands to run start in 2.2.
+
+In one sentence: the **trust policy** says **who** may use the role (only the agent's pod), and the **permission policy** says **what** the role may do (only call Nova Pro).
 
 **Who may use the role:** [`iam/agent-trust-policy.json`](../../iam/agent-trust-policy.json). The trust policy allows only one service account in this cluster:
 
@@ -42,9 +48,13 @@ The repo's small helper [`scripts/fill.sh`](../../scripts/fill.sh) replaces `${A
 sh scripts/fill.sh iam/agent-trust-policy.json
 ```
 
-Check that the output contains your account ID and your OIDC ID, and has no `${...}` left in it.
+Check that the output contains your account ID and your OIDC ID, and has no `${...}` left in it. This step only previews; you can skip it. (It prints your account ID, so blur it if you share your screen.)
+
+If it stops with `$OIDC_PROVIDER is not set`, you skipped [Lab 01, step 1.5](01-create-eks-cluster.md#15-check-the-oidc-provider-and-save-it). Run that step, then come back.
 
 ## 2.3 Create the role
+
+Copy the whole block and run it. The first command prints the new role's ARN, which contains your account ID.
 
 ```bash
 aws iam create-role --role-name self-healing-agent \

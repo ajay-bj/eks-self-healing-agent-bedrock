@@ -8,6 +8,8 @@ By the end of this step you will have an EKS cluster with one node and an **IAM 
 source ~/self-healing-lab.env
 ```
 
+This loads your saved settings into the terminal (the file was created in [Lab 00, step 0.6](00-prerequisites.md#06-save-your-variables)). Run it once in every new terminal, from the repo's main folder.
+
 ---
 
 ## 1.1 Look at the cluster config first
@@ -63,6 +65,8 @@ You should see `aws-node`, `coredns`, `kube-proxy` and `metrics-server` pods, al
 
 ## 1.5 Check the OIDC provider, and save it
 
+> ⚠️ **Don't skip this step.** It saves `OIDC_PROVIDER` into your settings file, and Lab 02 stops with an error without it.
+
 ```bash
 export OIDC_PROVIDER=$(aws eks describe-cluster --name $CLUSTER --region $AWS_REGION \
   --query "cluster.identity.oidc.issuer" --output text | sed 's|https://||')
@@ -80,7 +84,7 @@ Confirm that IAM knows about it:
 aws iam list-open-id-connect-providers | grep "${OIDC_PROVIDER##*/}"
 ```
 
-This should print one line containing the same ID. If it prints nothing, run:
+This should print one line containing the same ID. The line also contains your 12-digit account ID, so blur it if you share your screen. If it prints nothing, run:
 
 ```bash
 eksctl utils associate-iam-oidc-provider --cluster $CLUSTER --region $AWS_REGION --approve

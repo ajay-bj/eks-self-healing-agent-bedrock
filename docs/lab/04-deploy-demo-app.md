@@ -8,6 +8,8 @@ By the end of this step a small nginx website will be running in the `demo` name
 source ~/self-healing-lab.env
 ```
 
+This loads your saved settings into the terminal (the file was created in [Lab 00, step 0.6](00-prerequisites.md#06-save-your-variables)). Run it once in every new terminal, from the repo's main folder.
+
 ---
 
 ## 4.1 Create the two namespaces
