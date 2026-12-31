@@ -4,8 +4,19 @@
 
 **An AI agent that finds failing pods on Amazon EKS, asks the Amazon Nova Pro LLM on Amazon Bedrock for the root cause, and fixes them safely: guardrails decide what it may do, it acts only on workloads you opt in, and no AWS access keys exist anywhere.**
 
-<!-- Record a 20-second GIF (break a pod → agent diagnoses → site recovers) and add it here:
-![Demo](docs/demo.gif) -->
+## 🎬 Watch it heal a real cluster
+
+[![Watch the video on YouTube: I built an AI agent that fixes Kubernetes by itself](docs/images/video-thumbnail.jpg)](https://www.youtube.com/watch?v=LtbCaQ0xAaQ)
+
+**[▶ Watch the full video on YouTube (17 min, 4K)](https://www.youtube.com/watch?v=LtbCaQ0xAaQ)**: four real failures, then the complete build. In the last one, the agent refuses to act.
+
+| Jump to | What happens |
+|---|---|
+| [▶ 2:56 Bad image tag](https://www.youtube.com/watch?v=LtbCaQ0xAaQ&t=176s) | Rolled back, healed in 11 seconds |
+| [▶ 4:45 Out of memory (OOMKilled)](https://www.youtube.com/watch?v=LtbCaQ0xAaQ&t=285s) | More memory, healed in 71 seconds |
+| [▶ 6:33 CrashLoopBackOff](https://www.youtube.com/watch?v=LtbCaQ0xAaQ&t=393s) | Reads the crash logs, healed in 11 seconds |
+| [▶ 7:49 Missing Secret](https://www.youtube.com/watch?v=LtbCaQ0xAaQ&t=469s) | Does not guess: it reports to a human |
+| [▶ 9:48 Build it yourself](https://www.youtube.com/watch?v=LtbCaQ0xAaQ&t=588s) | EKS, IAM, GitHub Actions, ECR and the agent |
 
 ![The self-healing loop: detect, collect evidence, ask Amazon Nova Pro, guardrails check, act, verify and record](docs/images/heal-loop.svg)
 

@@ -118,6 +118,6 @@ Open **Billing and Cost Management → Bills** (or **Cost Explorer**) the next d
 
 🎉 **You're done.** You built an AI agent on EKS that diagnoses failures with Amazon Nova Pro, fixes them within guardrails, and uses no access keys anywhere. Then you cleaned up after yourself.
 
-If this helped, star the repo, and tell me in the YouTube comments which failure the agent should learn next.
+If this helped, star the repo, and tell me in the [YouTube comments](https://www.youtube.com/watch?v=LtbCaQ0xAaQ) which failure the agent should learn next.
 
 ⬅️ [Lab 06](06-self-healing-demos.md) · 🏠 [Back to the README](../../README.md)
