@@ -37,7 +37,9 @@ kubectl -n demo delete deployment demo-web
 kubectl apply -f k8s/10-demo-app.yaml
 kubectl -n demo rollout status deployment/demo-web
 sleep 20   # let the agent record the new healthy revision
-``` If you rehearse many times, the agent's circuit breaker stops it after 3 fixes in an hour. Reset it by restarting the agent: `kubectl -n self-healing-system rollout restart deploy/self-healing-agent`.
+```
+
+If you rehearse many times, the agent's circuit breaker stops it after 3 fixes in an hour. Reset it by restarting the agent: `kubectl -n self-healing-system rollout restart deploy/self-healing-agent`.
 
 > Nova Pro writes its own wording each time, so your output will not match the examples word for word. The examples show the shape of the output.
 
